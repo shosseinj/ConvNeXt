@@ -1,0 +1,13 @@
+Parent validation 93.8
+{"depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "keep2": [0, 1, 3, 4], "keep3": [0, 1], "epoch": 0, "val_accuracy": 91.2, "seconds": 0.8}
+{"depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "keep2": [0, 1, 3, 4], "keep3": [0, 1], "epoch": 1, "val_accuracy": 93.02, "seconds": 17.82}
+{"depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "keep2": [0, 1, 3, 4], "keep3": [0, 1], "epoch": 2, "val_accuracy": 92.88, "seconds": 16.69}
+{"depths": [0, 2, 4, 1], "parameters": 13589778, "macs": 660426240, "keep2": [0, 1, 3, 4], "keep3": [1], "epoch": 0, "val_accuracy": 81.54, "seconds": 0.52}
+{"depths": [0, 2, 4, 1], "parameters": 13589778, "macs": 660426240, "keep2": [0, 1, 3, 4], "keep3": [1], "epoch": 1, "val_accuracy": 90.74, "seconds": 13.42}
+{"depths": [0, 2, 4, 1], "parameters": 13589778, "macs": 660426240, "keep2": [0, 1, 3, 4], "keep3": [1], "epoch": 2, "val_accuracy": 91.08, "seconds": 13.53}
+{"depths": [0, 2, 3, 1], "parameters": 12400913, "macs": 584707584, "keep2": [0, 1, 4], "keep3": [1], "epoch": 0, "val_accuracy": 74.42, "seconds": 0.34}
+{"depths": [0, 2, 3, 1], "parameters": 12400913, "macs": 584707584, "keep2": [0, 1, 4], "keep3": [1], "epoch": 1, "val_accuracy": 88.82, "seconds": 8.99}
+{"depths": [0, 2, 3, 1], "parameters": 12400913, "macs": 584707584, "keep2": [0, 1, 4], "keep3": [1], "epoch": 2, "val_accuracy": 89.44, "seconds": 9.0}
+{"depths": [0, 2, 2, 1], "parameters": 11212048, "macs": 508988928, "keep2": [0, 1], "keep3": [1], "epoch": 0, "val_accuracy": 55.78, "seconds": 0.16}
+{"depths": [0, 2, 2, 1], "parameters": 11212048, "macs": 508988928, "keep2": [0, 1], "keep3": [1], "epoch": 1, "val_accuracy": 84.58, "seconds": 4.12}
+{"depths": [0, 2, 2, 1], "parameters": 11212048, "macs": 508988928, "keep2": [0, 1], "keep3": [1], "epoch": 2, "val_accuracy": 86.56, "seconds": 4.12}

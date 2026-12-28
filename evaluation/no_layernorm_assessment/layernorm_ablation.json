@@ -1,0 +1,119 @@
+{
+  "checkpoint": "best_checkpoint.pth",
+  "split": "current image-folder validation subset, seed42, 5000 images",
+  "note": "The original teacher was trained with a differently ordered split; these are sensitivity diagnostics, not new held-out generalization estimates. No weights were changed.",
+  "results": [
+    {
+      "condition": "original_all_layernorms",
+      "accuracy": 98.84,
+      "correct": 4942,
+      "samples": 5000,
+      "seconds": 4.7302162647247314
+    },
+    {
+      "condition": "remove_final_layernorm_only",
+      "accuracy": 98.64,
+      "correct": 4932,
+      "samples": 5000,
+      "seconds": 3.291422128677368
+    },
+    {
+      "condition": "remove_only_stages.0.0",
+      "accuracy": 98.84,
+      "correct": 4942,
+      "samples": 5000,
+      "seconds": 2.997809410095215
+    },
+    {
+      "condition": "remove_only_stages.0.1",
+      "accuracy": 98.84,
+      "correct": 4942,
+      "samples": 5000,
+      "seconds": 3.224935293197632
+    },
+    {
+      "condition": "remove_only_stages.1.0",
+      "accuracy": 30.4,
+      "correct": 1520,
+      "samples": 5000,
+      "seconds": 3.269091844558716
+    },
+    {
+      "condition": "remove_only_stages.1.1",
+      "accuracy": 58.44,
+      "correct": 2922,
+      "samples": 5000,
+      "seconds": 3.2696800231933594
+    },
+    {
+      "condition": "remove_only_stages.2.0",
+      "accuracy": 93.08,
+      "correct": 4654,
+      "samples": 5000,
+      "seconds": 3.2809646129608154
+    },
+    {
+      "condition": "remove_only_stages.2.1",
+      "accuracy": 83.32,
+      "correct": 4166,
+      "samples": 5000,
+      "seconds": 3.2846007347106934
+    },
+    {
+      "condition": "remove_only_stages.2.2",
+      "accuracy": 97.5,
+      "correct": 4875,
+      "samples": 5000,
+      "seconds": 3.277757406234741
+    },
+    {
+      "condition": "remove_only_stages.2.3",
+      "accuracy": 95.18,
+      "correct": 4759,
+      "samples": 5000,
+      "seconds": 3.278486728668213
+    },
+    {
+      "condition": "remove_only_stages.2.4",
+      "accuracy": 91.48,
+      "correct": 4574,
+      "samples": 5000,
+      "seconds": 3.2845618724823
+    },
+    {
+      "condition": "remove_only_stages.2.5",
+      "accuracy": 96.02,
+      "correct": 4801,
+      "samples": 5000,
+      "seconds": 3.2911360263824463
+    },
+    {
+      "condition": "remove_only_stages.3.0",
+      "accuracy": 93.58,
+      "correct": 4679,
+      "samples": 5000,
+      "seconds": 3.2897021770477295
+    },
+    {
+      "condition": "remove_only_stages.3.1",
+      "accuracy": 59.4,
+      "correct": 2970,
+      "samples": 5000,
+      "seconds": 3.2949838638305664
+    },
+    {
+      "condition": "remove_all_block_layernorms_keep_final",
+      "accuracy": 10.26,
+      "correct": 513,
+      "samples": 5000,
+      "seconds": 1.94734525680542
+    },
+    {
+      "condition": "remove_all_layernorms",
+      "accuracy": 10.26,
+      "correct": 513,
+      "samples": 5000,
+      "seconds": 1.9524965286254883
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "calibrated_starting_validation_accuracy": 79.66,
+  "reference_validation_accuracy": 85.92,
+  "pilot_epochs": 10,
+  "all_student_parameters_trainable": true,
+  "student_layernorm_modules": 0,
+  "teacher_frozen": true,
+  "stem_and_classifier_updated_in_amp_smoke_step": true,
+  "feature_distillation_weight": 0.05,
+  "learning_rate": 5e-05,
+  "note": "Previous reference checkpoint is preserved outside this recovery run."
+}

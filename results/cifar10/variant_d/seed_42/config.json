@@ -1,0 +1,513 @@
+{
+  "data_path": "dataset/_canonical",
+  "output_dir": "results/cifar10/variant_d/seed_42",
+  "resume": "",
+  "pretrained_checkpoint": "",
+  "ann_pretrained_checkpoint": "",
+  "constrained_finetune_checkpoint": "",
+  "no_layernorm_finetune_checkpoint": "",
+  "reset_lr_schedule": false,
+  "experiment_name": "cifar10_variant_d_seed42",
+  "experiment_notes": "",
+  "dataset": "cifar10",
+  "residual_operator": "min",
+  "allow_pretrained_residual_operator_change": false,
+  "pw1_mode": "continuous TTFS",
+  "pw2_mode": "ttfs",
+  "ttfs_norm_mode": "none",
+  "final_score_norm": true,
+  "normalization_type": "dyt",
+  "layernorm_blocks": [
+    "stages.1.0",
+    "stages.1.1",
+    "stages.2.0",
+    "stages.2.1",
+    "stages.3.0"
+  ],
+  "ttfs_surrogate_slope": 0.05,
+  "teacher_checkpoint": "results/cifar10/thirteen_dyt/seed_42/best_checkpoint.pth",
+  "distillation_alpha": 0.7,
+  "distillation_temperature": 2.0,
+  "feature_distillation_weight": 0.0,
+  "feature_distillation_blocks": "",
+  "monitor_branch_activity": false,
+  "download": false,
+  "epochs": 150,
+  "batch_size": 128,
+  "num_workers": 4,
+  "seed": 42,
+  "split_seed": 42,
+  "lr": 0.0001,
+  "conv_delay_lr": null,
+  "delay_regularization_weight": 0.0,
+  "min_lr": 1e-06,
+  "warmup_epochs": 10,
+  "lr_scheduler_patience": 6,
+  "lr_scheduler_factor": 0.5,
+  "early_stopping_min_delta": 0.05,
+  "ema": false,
+  "ema_decay": 0.9998,
+  "weight_decay": 0.05,
+  "label_smoothing": 0.0,
+  "head_dropout": 0.1,
+  "spike_dropout": 0.0,
+  "mixup_alpha": 0.0,
+  "cutmix_alpha": 0.0,
+  "randaugment": true,
+  "randaugment_num_ops": 2,
+  "randaugment_magnitude": 5,
+  "random_erasing": 0.0,
+  "early_stopping_patience": 30,
+  "dims": [
+    64,
+    128,
+    256,
+    384
+  ],
+  "depths": [
+    0,
+    2,
+    2,
+    1
+  ],
+  "dw_kernel_size": 3,
+  "dwconv_mode": "ttfs",
+  "downsample_mode": "ttfs",
+  "grad_clip": 5.0,
+  "drop_path": 0.0,
+  "t_min": 0.0,
+  "t_max": 1.0,
+  "force_positive_weights": false,
+  "force_positive_pointwise_weights": false,
+  "pointwise_weight_parameterization": "signed",
+  "init_delay": 0.0,
+  "stage_delays": "0.05,0.02,0.01,0.01",
+  "amp": true,
+  "device": "cuda",
+  "val_size": 5000,
+  "print_freq": 25,
+  "dataset_display_name": "CIFAR-10",
+  "num_classes": 10,
+  "input_resolution": [
+    32,
+    32
+  ],
+  "crop_padding": 4,
+  "distillation_teacher_metadata": {
+    "checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/thirteen_dyt/seed_42/best_checkpoint.pth",
+    "weights_source": "model",
+    "best_validation_accuracy": 93.8,
+    "best_epoch": 18,
+    "architecture": {
+      "num_classes": 10,
+      "dims": [
+        96,
+        192,
+        384,
+        768
+      ],
+      "depths": [
+        2,
+        2,
+        6,
+        2
+      ],
+      "input_resolution": [
+        32,
+        32
+      ],
+      "depthwise_kernel_size": 3,
+      "dwconv_mode": "ttfs",
+      "downsample_mode": "ttfs",
+      "residual_operator": "min",
+      "force_positive_weights": false,
+      "force_positive_pointwise_weights": false,
+      "pointwise_weight_parameterization": "signed",
+      "pw2_mode": "ttfs",
+      "ttfs_norm_mode": "none",
+      "final_score_norm": true,
+      "downsample_kernel_size": 3,
+      "downsample_stride": 2,
+      "downsample_padding": 1,
+      "stage_delays": [
+        0.05,
+        0.02,
+        0.01,
+        0.01
+      ],
+      "delay_parameterization": "max_delay * sigmoid(raw_delay)",
+      "stem": {
+        "in_channels": 3,
+        "out_channels": 96,
+        "kernel_size": 3,
+        "stride": 1,
+        "padding": 1
+      },
+      "layernorm_blocks": [
+        "stages.0.0",
+        "stages.0.1",
+        "stages.1.0",
+        "stages.1.1",
+        "stages.2.0",
+        "stages.2.1",
+        "stages.2.2",
+        "stages.2.3",
+        "stages.2.4",
+        "stages.2.5",
+        "stages.3.0",
+        "stages.3.1"
+      ],
+      "normalization_type": "dyt",
+      "ttfs_grn": false
+    },
+    "alpha": 0.7,
+    "temperature": 2.0,
+    "feature_distillation_weight": 0.0,
+    "feature_distillation_blocks": "",
+    "loss": "(1-alpha)*label_cross_entropy + alpha*T^2*KL(teacher || student)",
+    "teacher_used_for": "training batches only; frozen in eval mode"
+  },
+  "distillation": {
+    "checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/thirteen_dyt/seed_42/best_checkpoint.pth",
+    "weights_source": "model",
+    "best_validation_accuracy": 93.8,
+    "best_epoch": 18,
+    "architecture": {
+      "num_classes": 10,
+      "dims": [
+        96,
+        192,
+        384,
+        768
+      ],
+      "depths": [
+        2,
+        2,
+        6,
+        2
+      ],
+      "input_resolution": [
+        32,
+        32
+      ],
+      "depthwise_kernel_size": 3,
+      "dwconv_mode": "ttfs",
+      "downsample_mode": "ttfs",
+      "residual_operator": "min",
+      "force_positive_weights": false,
+      "force_positive_pointwise_weights": false,
+      "pointwise_weight_parameterization": "signed",
+      "pw2_mode": "ttfs",
+      "ttfs_norm_mode": "none",
+      "final_score_norm": true,
+      "downsample_kernel_size": 3,
+      "downsample_stride": 2,
+      "downsample_padding": 1,
+      "stage_delays": [
+        0.05,
+        0.02,
+        0.01,
+        0.01
+      ],
+      "delay_parameterization": "max_delay * sigmoid(raw_delay)",
+      "stem": {
+        "in_channels": 3,
+        "out_channels": 96,
+        "kernel_size": 3,
+        "stride": 1,
+        "padding": 1
+      },
+      "layernorm_blocks": [
+        "stages.0.0",
+        "stages.0.1",
+        "stages.1.0",
+        "stages.1.1",
+        "stages.2.0",
+        "stages.2.1",
+        "stages.2.2",
+        "stages.2.3",
+        "stages.2.4",
+        "stages.2.5",
+        "stages.3.0",
+        "stages.3.1"
+      ],
+      "normalization_type": "dyt",
+      "ttfs_grn": false
+    },
+    "alpha": 0.7,
+    "temperature": 2.0,
+    "feature_distillation_weight": 0.0,
+    "feature_distillation_blocks": "",
+    "loss": "(1-alpha)*label_cross_entropy + alpha*T^2*KL(teacher || student)",
+    "teacher_used_for": "training batches only; frozen in eval mode"
+  },
+  "dataset_configuration": {
+    "name": "CIFAR-10",
+    "canonical_name": "cifar10",
+    "number_of_classes": 10,
+    "input_resolution": [
+      32,
+      32
+    ]
+  },
+  "stem": {
+    "in_channels": 3,
+    "kernel_size": 3,
+    "stride": 1,
+    "padding": 1,
+    "out_channels": 64
+  },
+  "spatial_schedule": [
+    32,
+    32,
+    16,
+    8,
+    4
+  ],
+  "depthwise_kernel_size": 3,
+  "depthwise_mode": "ttfs",
+  "downsampling": {
+    "kernel_size": 3,
+    "stride": 2,
+    "padding": 1,
+    "mode": "ttfs"
+  },
+  "actual_stage_delays": [
+    {
+      "stage": 0,
+      "mid": null,
+      "out": null
+    },
+    {
+      "stage": 1,
+      "mid": 0.019999997690320015,
+      "out": 0.019999997690320015
+    },
+    {
+      "stage": 2,
+      "mid": 0.009999998845160007,
+      "out": 0.009999998845160007
+    },
+    {
+      "stage": 3,
+      "mid": 0.009999999776482582,
+      "out": 0.009999999776482582
+    }
+  ],
+  "delay_parameterization": "max_delay * sigmoid(raw_delay)",
+  "delay_regularization_definition": "mean effective bounded D_mid/D_out delay",
+  "delay_gradient_norms_test_backward": [
+    {
+      "stage": 0,
+      "D_mid": 0.0,
+      "D_out": null
+    },
+    {
+      "stage": 1,
+      "D_mid": 8.319997208153031e-06,
+      "D_out": 2.291982971533679e-05
+    },
+    {
+      "stage": 2,
+      "D_mid": 2.013233665582493e-05,
+      "D_out": 4.421157450364954e-05
+    },
+    {
+      "stage": 3,
+      "D_mid": 4.4872025819026096e-05,
+      "D_out": 7.735807485200079e-05
+    }
+  ],
+  "ttfs_normalization_mode": "none",
+  "ttfs_normalization_smoke_test": {
+    "logits_shape": [
+      2,
+      10
+    ],
+    "logits_finite": true,
+    "delay_gradient_norms": [
+      {
+        "stage": 0,
+        "D_mid": 0.0,
+        "D_out": null
+      },
+      {
+        "stage": 1,
+        "D_mid": 8.319997208153031e-06,
+        "D_out": 2.291982971533679e-05
+      },
+      {
+        "stage": 2,
+        "D_mid": 2.013233665582493e-05,
+        "D_out": 4.421157450364954e-05
+      },
+      {
+        "stage": 3,
+        "D_mid": 4.4872025819026096e-05,
+        "D_out": 7.735807485200079e-05
+      }
+    ],
+    "layernorm_gradient_norms": [
+      {
+        "stage": 1,
+        "block": 0,
+        "parameter": "alpha",
+        "gradient_norm": 3.057217691093683e-05
+      },
+      {
+        "stage": 1,
+        "block": 0,
+        "parameter": "weight",
+        "gradient_norm": 3.149497206322849e-05
+      },
+      {
+        "stage": 1,
+        "block": 0,
+        "parameter": "bias",
+        "gradient_norm": 6.978456804063171e-05
+      },
+      {
+        "stage": 1,
+        "block": 1,
+        "parameter": "alpha",
+        "gradient_norm": 3.7400543078547344e-05
+      },
+      {
+        "stage": 1,
+        "block": 1,
+        "parameter": "weight",
+        "gradient_norm": 2.7516969566931948e-05
+      },
+      {
+        "stage": 1,
+        "block": 1,
+        "parameter": "bias",
+        "gradient_norm": 6.144438521005213e-05
+      },
+      {
+        "stage": 2,
+        "block": 0,
+        "parameter": "alpha",
+        "gradient_norm": 0.00012614310253411531
+      },
+      {
+        "stage": 2,
+        "block": 0,
+        "parameter": "weight",
+        "gradient_norm": 0.0002585684123914689
+      },
+      {
+        "stage": 2,
+        "block": 0,
+        "parameter": "bias",
+        "gradient_norm": 0.0005697124288417399
+      },
+      {
+        "stage": 2,
+        "block": 1,
+        "parameter": "alpha",
+        "gradient_norm": 0.00011553903459571302
+      },
+      {
+        "stage": 2,
+        "block": 1,
+        "parameter": "weight",
+        "gradient_norm": 0.00017451260646339506
+      },
+      {
+        "stage": 2,
+        "block": 1,
+        "parameter": "bias",
+        "gradient_norm": 0.00038444987148977816
+      },
+      {
+        "stage": 3,
+        "block": 0,
+        "parameter": "alpha",
+        "gradient_norm": 0.0004317609709687531
+      },
+      {
+        "stage": 3,
+        "block": 0,
+        "parameter": "weight",
+        "gradient_norm": 0.0007882179343141615
+      },
+      {
+        "stage": 3,
+        "block": 0,
+        "parameter": "bias",
+        "gradient_norm": 0.0017493433551862836
+      }
+    ],
+    "final_layernorm_gradient_norms": [
+      {
+        "parameter": "alpha",
+        "gradient_norm": 0.045592568814754486
+      },
+      {
+        "parameter": "weight",
+        "gradient_norm": 0.009623648598790169
+      },
+      {
+        "parameter": "bias",
+        "gradient_norm": 0.029060907661914825
+      }
+    ],
+    "convolution_delay_gradient_norms": [
+      {
+        "module": "downsample_layers.1.0",
+        "gradient_norm": 1.1928412277484313e-05,
+        "effective_delay": 0.019999997690320015,
+        "groups": 1
+      },
+      {
+        "module": "downsample_layers.2.0",
+        "gradient_norm": 2.694995237106923e-05,
+        "effective_delay": 0.009999998845160007,
+        "groups": 1
+      },
+      {
+        "module": "downsample_layers.3.0",
+        "gradient_norm": 7.232295320136473e-05,
+        "effective_delay": 0.009999999776482582,
+        "groups": 1
+      },
+      {
+        "module": "stages.1.0.dwconv",
+        "gradient_norm": 4.1438050857323105e-07,
+        "effective_delay": 0.019999997690320015,
+        "groups": 128
+      },
+      {
+        "module": "stages.1.1.dwconv",
+        "gradient_norm": 4.044204331421497e-07,
+        "effective_delay": 0.019999997690320015,
+        "groups": 128
+      },
+      {
+        "module": "stages.2.0.dwconv",
+        "gradient_norm": 1.6865822090039728e-06,
+        "effective_delay": 0.009999998845160007,
+        "groups": 256
+      },
+      {
+        "module": "stages.2.1.dwconv",
+        "gradient_norm": 1.1073153700635885e-06,
+        "effective_delay": 0.009999998845160007,
+        "groups": 256
+      },
+      {
+        "module": "stages.3.0.dwconv",
+        "gradient_norm": 5.410740868683206e-06,
+        "effective_delay": 0.009999999776482582,
+        "groups": 384
+      }
+    ]
+  },
+  "parameter_count": 3779344,
+  "temporal_formulation": "continuous analytic TTFS",
+  "simulation_steps": null,
+  "mixup_order": "raw images in [0,1], then TTFS encode",
+  "pretrained_initialization": null,
+  "constrained_finetune_initialization": null
+}

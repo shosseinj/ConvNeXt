@@ -1,0 +1,35 @@
+{
+  "path": "results/cifar10/strong_ttfs/seed_42/student/best.pth",
+  "epoch": 31,
+  "dims": [
+    96,
+    192,
+    224,
+    208
+  ],
+  "depths": [
+    0,
+    2,
+    4,
+    2
+  ],
+  "parameters": 3907123,
+  "macs": 342897184,
+  "validation": {
+    "correct": 4624,
+    "samples": 5000,
+    "accuracy": 92.48,
+    "loss": 0.3010157346725464
+  },
+  "validation_precision": "cuda_amp",
+  "test": {
+    "correct": 9222,
+    "samples": 10000,
+    "accuracy": 92.22,
+    "loss": 0.30781689286231995
+  },
+  "test_precision": "FP32",
+  "tta": false,
+  "selection": "best validation accuracy then smallest parameter count",
+  "target_met": true
+}

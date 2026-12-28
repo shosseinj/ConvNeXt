@@ -1,0 +1,95 @@
+{
+  "screen": {
+    "six": {
+      "depths": [
+        0,
+        2,
+        4,
+        0
+      ],
+      "dims": [
+        96,
+        192,
+        256,
+        256
+      ],
+      "params": 3926033,
+      "macs": 369560064,
+      "val_accuracy": 88.24,
+      "epoch": 5
+    },
+    "nine": {
+      "depths": [
+        0,
+        2,
+        5,
+        2
+      ],
+      "dims": [
+        96,
+        192,
+        208,
+        208
+      ],
+      "params": 3977876,
+      "macs": 348726816,
+      "val_accuracy": 89.62,
+      "epoch": 5
+    },
+    "seven": {
+      "depths": [
+        0,
+        2,
+        4,
+        1
+      ],
+      "dims": [
+        96,
+        192,
+        240,
+        224
+      ],
+      "params": 3943218,
+      "macs": 356259520,
+      "val_accuracy": 89.68,
+      "epoch": 5
+    },
+    "eight": {
+      "depths": [
+        0,
+        2,
+        4,
+        2
+      ],
+      "dims": [
+        96,
+        192,
+        224,
+        208
+      ],
+      "params": 3907123,
+      "macs": 342897184,
+      "val_accuracy": 89.76,
+      "epoch": 5
+    },
+    "control": {
+      "depths": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "dims": [
+        96,
+        192,
+        256,
+        256
+      ],
+      "params": 3926033,
+      "macs": 344283648,
+      "val_accuracy": 88.98,
+      "epoch": 5
+    }
+  },
+  "selected": "eight"
+}

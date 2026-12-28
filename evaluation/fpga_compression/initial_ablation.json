@@ -1,0 +1,250 @@
+{
+  "source": "/home/sharif/Music/ConvNeXt/results/cifar10/thirteen_dyt/seed_42/best_checkpoint.pth",
+  "source_epoch": 18,
+  "baseline": {
+    "accuracy": 93.8,
+    "correct": 4690,
+    "samples": 5000
+  },
+  "validation_only": true,
+  "tta": false,
+  "candidates": [
+    {
+      "kind": "block",
+      "removed": "stages.0.0",
+      "parameters_removed": 76033,
+      "accuracy": 93.8,
+      "correct": 4690,
+      "samples": 5000,
+      "validation_drop": 0.0,
+      "dense_macs_removed": 76382208
+    },
+    {
+      "kind": "block",
+      "removed": "stages.0.1",
+      "parameters_removed": 76033,
+      "accuracy": 93.8,
+      "correct": 4690,
+      "samples": 5000,
+      "validation_drop": 0.0,
+      "dense_macs_removed": 76382208
+    },
+    {
+      "kind": "block",
+      "removed": "stages.1.0",
+      "parameters_removed": 299521,
+      "accuracy": 23.96,
+      "correct": 1198,
+      "samples": 5000,
+      "validation_drop": 69.84,
+      "dense_macs_removed": 75939840
+    },
+    {
+      "kind": "block",
+      "removed": "stages.1.1",
+      "parameters_removed": 299521,
+      "accuracy": 55.06,
+      "correct": 2753,
+      "samples": 5000,
+      "validation_drop": 38.74,
+      "dense_macs_removed": 75939840
+    },
+    {
+      "kind": "block",
+      "removed": "stages.2.0",
+      "parameters_removed": 1188865,
+      "accuracy": 82.04,
+      "correct": 4102,
+      "samples": 5000,
+      "validation_drop": 11.76,
+      "dense_macs_removed": 75718656
+    },
+    {
+      "kind": "block",
+      "removed": "stages.2.1",
+      "parameters_removed": 1188865,
+      "accuracy": 87.9,
+      "correct": 4395,
+      "samples": 5000,
+      "validation_drop": 5.9,
+      "dense_macs_removed": 75718656
+    },
+    {
+      "kind": "block",
+      "removed": "stages.2.2",
+      "parameters_removed": 1188865,
+      "accuracy": 92.2,
+      "correct": 4610,
+      "samples": 5000,
+      "validation_drop": 1.6,
+      "dense_macs_removed": 75718656
+    },
+    {
+      "kind": "block",
+      "removed": "stages.2.3",
+      "parameters_removed": 1188865,
+      "accuracy": 92.6,
+      "correct": 4630,
+      "samples": 5000,
+      "validation_drop": 1.2,
+      "dense_macs_removed": 75718656
+    },
+    {
+      "kind": "block",
+      "removed": "stages.2.4",
+      "parameters_removed": 1188865,
+      "accuracy": 90.7,
+      "correct": 4535,
+      "samples": 5000,
+      "validation_drop": 3.1,
+      "dense_macs_removed": 75718656
+    },
+    {
+      "kind": "block",
+      "removed": "stages.2.5",
+      "parameters_removed": 1188865,
+      "accuracy": 90.78,
+      "correct": 4539,
+      "samples": 5000,
+      "validation_drop": 3.02,
+      "dense_macs_removed": 75718656
+    },
+    {
+      "kind": "block",
+      "removed": "stages.3.0",
+      "parameters_removed": 4737025,
+      "accuracy": 86.82,
+      "correct": 4341,
+      "samples": 5000,
+      "validation_drop": 6.98,
+      "dense_macs_removed": 75608064
+    },
+    {
+      "kind": "block",
+      "removed": "stages.3.1",
+      "parameters_removed": 4737025,
+      "accuracy": 73.98,
+      "correct": 3699,
+      "samples": 5000,
+      "validation_drop": 19.82,
+      "dense_macs_removed": 75608064
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.0.0.norm",
+      "parameters_removed": 193,
+      "accuracy": 93.8,
+      "correct": 4690,
+      "samples": 5000,
+      "validation_drop": 0.0
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.0.1.norm",
+      "parameters_removed": 193,
+      "accuracy": 93.76,
+      "correct": 4688,
+      "samples": 5000,
+      "validation_drop": 0.04
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.1.0.norm",
+      "parameters_removed": 385,
+      "accuracy": 47.14,
+      "correct": 2357,
+      "samples": 5000,
+      "validation_drop": 46.66
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.1.1.norm",
+      "parameters_removed": 385,
+      "accuracy": 64.86,
+      "correct": 3243,
+      "samples": 5000,
+      "validation_drop": 28.94
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.2.0.norm",
+      "parameters_removed": 769,
+      "accuracy": 71.3,
+      "correct": 3565,
+      "samples": 5000,
+      "validation_drop": 22.5
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.2.1.norm",
+      "parameters_removed": 769,
+      "accuracy": 82.34,
+      "correct": 4117,
+      "samples": 5000,
+      "validation_drop": 11.46
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.2.2.norm",
+      "parameters_removed": 769,
+      "accuracy": 91.84,
+      "correct": 4592,
+      "samples": 5000,
+      "validation_drop": 1.96
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.2.3.norm",
+      "parameters_removed": 769,
+      "accuracy": 89.48,
+      "correct": 4474,
+      "samples": 5000,
+      "validation_drop": 4.32
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.2.4.norm",
+      "parameters_removed": 769,
+      "accuracy": 46.86,
+      "correct": 2343,
+      "samples": 5000,
+      "validation_drop": 46.94
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.2.5.norm",
+      "parameters_removed": 769,
+      "accuracy": 78.2,
+      "correct": 3910,
+      "samples": 5000,
+      "validation_drop": 15.6
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.3.0.norm",
+      "parameters_removed": 1537,
+      "accuracy": 40.36,
+      "correct": 2018,
+      "samples": 5000,
+      "validation_drop": 53.44
+    },
+    {
+      "kind": "dyt",
+      "removed": "stages.3.1.norm",
+      "parameters_removed": 1537,
+      "accuracy": 37.4,
+      "correct": 1870,
+      "samples": 5000,
+      "validation_drop": 56.4
+    },
+    {
+      "kind": "dyt",
+      "removed": "final_norm",
+      "parameters_removed": 1537,
+      "accuracy": 93.72,
+      "correct": 4686,
+      "samples": 5000,
+      "validation_drop": 0.08
+    }
+  ]
+}

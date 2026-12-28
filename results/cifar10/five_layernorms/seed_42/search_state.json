@@ -1,0 +1,38 @@
+{
+  "attempts_used": 3,
+  "attempted_recoveries": [
+    {
+      "base": "stages.1.0.norm,stages.1.1.norm,stages.2.0.norm,stages.2.1.norm,stages.2.3.norm,stages.2.4.norm,stages.3.0.norm,stages.3.1.norm",
+      "removed": "stages.2.3.norm"
+    },
+    {
+      "base": "stages.1.0.norm,stages.1.1.norm,stages.2.0.norm,stages.2.1.norm,stages.2.4.norm,stages.3.0.norm,stages.3.1.norm",
+      "removed": "stages.3.0.norm"
+    },
+    {
+      "base": "stages.1.0.norm,stages.1.1.norm,stages.2.0.norm,stages.2.1.norm,stages.2.4.norm,stages.3.1.norm",
+      "removed": "stages.2.0.norm"
+    }
+  ],
+  "accepted": [
+    {
+      "method": "forced_count_recovery",
+      "removed": "stages.2.3.norm",
+      "accuracy": 93.18,
+      "layernorm_count": 7
+    },
+    {
+      "method": "forced_count_recovery",
+      "removed": "stages.3.0.norm",
+      "accuracy": 92.42,
+      "layernorm_count": 6
+    },
+    {
+      "method": "forced_count_recovery",
+      "removed": "stages.2.0.norm",
+      "accuracy": 92.34,
+      "layernorm_count": 5
+    }
+  ],
+  "epoch": 102
+}

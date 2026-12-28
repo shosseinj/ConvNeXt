@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant D · CIFAR-10</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#14243b;font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,94%);margin:32px auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.04em;margin:4px 0}
+small,footer,th,.context{color:#576880;font-size:13px;font-weight:500}
+#state{background:#e2e8f0;border-radius:20px;padding:7px 14px;font-weight:600;text-transform:capitalize}
+#state.live{color:#08634b;background:#d6f5e7}
+#state:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px}
+section{background:white;border:1px solid #dfe4ec;border-radius:16px;padding:clamp(14px,3vw,26px);margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+strong{font-size:clamp(20px,4.7vw,42px);line-height:1.5;display:block;letter-spacing:-.04em}
+#latest{color:#305ade}#best{color:#08785d}
+hr{border:none;border-top:1px solid #e5e9f1;margin:20px 0}
+h2{font-size:17px;margin:0}
+button{border:1px solid #dfe4ec;border-radius:8px;background:white;padding:7px 12px;color:#364962;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#2e53c9;border-color:#2e53c9}
+svg{display:block;width:100%;height:280px;margin:8px auto 0}
+svg text{font:12px system-ui;fill:#52657f}
+footer{padding-top:10px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{padding:10px 0;border-bottom:1px solid #ecf0f5;text-align:right}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(2){font-weight:650;color:#305ade}
+tbody tr:hover{background:#f4f7ff}
+#history{max-height:300px;overflow:auto;margin-top:8px}
+th{position:sticky;top:0;background:white}
+@media(max-width:540px){main{margin:14px auto}.stats small,.context{font-size:11px}svg{height:225px}td,th{font-size:12px}}
+</style>
+<main>
+<header><div><div class="context">CIFAR-10 &nbsp; / &nbsp; Variant D &nbsp; / &nbsp; Seed 42</div>
+<h1>Validation accuracy</h1></div><div id="state">Connecting</div></header>
+<section>
+<div class="stats">
+<div><small>Latest</small><strong id="latest">—</strong><small id="at"></small></div>
+<div><small>Best so far</small><strong id="best">—</strong><small id="bestAt"></small></div>
+<div><small>Epoch</small><strong id="epoch">—</strong><small id="batch"></small></div>
+</div>
+<hr>
+<div class="row"><h2>Accuracy by epoch</h2><div>
+<button id="all" aria-pressed="true">All epochs</button>
+<button id="recent" aria-pressed="false">Last 20</button></div></div>
+<svg id="plot" role="img" aria-label="Validation accuracy by completed epoch"></svg>
+<div class="row"><small>5,000 validation images · Updated after each epoch</small><small id="time"></small></div>
+</section>
+<section id="alternatives" hidden>
+<div class="row"><h2>Other models · validation accuracy</h2><small>Short runs from the 9-block checkpoint</small></div>
+<table><thead><tr><th>Blocks</th><th>Best</th><th>Initial</th><th>Params</th><th>Epochs</th></tr></thead><tbody id="trials"></tbody></table>
+<footer id="selected"></footer>
+</section>
+<section>
+<div class="row"><h2>Epoch history</h2><small>Newest first</small></div>
+<div id="history"><table><thead><tr><th>Epoch</th><th>Validation acc.</th><th>Train acc.</th><th>Validation loss</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer>Checks for updates every 5 seconds · Epoch numbers start at 1</footer>
+</main>
+<script>
+const shallow=location.pathname==='/shallow',strong=location.pathname==='/strong',depth=strong||shallow||location.pathname==='/depth',compact=depth||location.pathname==='/compact', target=compact?92:93;
+if(depth)document.querySelector('#alternatives th').textContent='Depths';
+if(strong){
+  document.querySelector('#alternatives h2').textContent='Eight-block model';
+  document.querySelector('.context').textContent='CIFAR-10  /  Stronger distillation  /  Seed 42';
+  document.querySelectorAll('#history th')[2].textContent='Train acc. (weighted)';
+}
+if(compact){
+  document.querySelector('#alternatives small').textContent='Under 4M parameters · Seed 42';
+  document.querySelectorAll('#alternatives th')[2].textContent='Dims';
+}
+if(shallow){
+  document.querySelector('#alternatives h2').textContent='Shallow TTFS models';
+  document.querySelector('.context').textContent='CIFAR-10  /  Foldable TTFS  /  Seed 42';
+}
+const el=id=>document.getElementById(id), pct=n=>n.toFixed(2)+'%';
+let rows=[],recent=false;
+function draw(){
+  if(!rows.length)return;
+  const data=recent?rows.slice(-20):rows,svg=el('plot');
+  const w=svg.clientWidth-70,h=svg.clientHeight-58;
+  const start=data[0].epoch,span=Math.max(1,data.length-1);
+  const x=i=>48+w*i/span;
+  const values=data.map(d=>d.accuracy);
+  const lower=recent||strong?Math.max(0,Math.floor(Math.min(...values))-1):0;
+  const upper=recent||strong?Math.min(100,Math.ceil(Math.max(...values))+1):100;
+  const y=v=>26+h*(upper-v)/(upper-lower);
+  let html='';
+  for(let i=0;i<=4;i++){
+    const v=lower+i*(upper-lower)/4;
+    html+='<path stroke="#e5eaf2" d="M48 '+y(v)+'h'+w+'"/><text x="40" text-anchor="end" y="'+(y(v)+4)+'">'+Number(v.toFixed(1))+'%</text>';
+  }
+  if(lower<=target&&upper>=target){
+    html+='<path stroke="#bd7733" stroke-dasharray="5 5" d="M48 '+y(target)+'h'+w+'"/><text x="'+(w+48)+'" text-anchor="end" y="'+(y(target)-5)+'" style="fill:#985813;paint-order:stroke;stroke:white;stroke-width:4">'+target+'% target</text>';
+  }
+  const points=data.map((d,i)=>x(i)+','+y(d.accuracy)).join(' ');
+  html+='<polyline points="'+points+'" fill="none" stroke="#305ade" stroke-width="3" stroke-linejoin="round"/>';
+  const step=Math.ceil(data.length/Math.max(2,Math.floor(w/48)));
+  data.forEach((d,i)=>{
+    const last=i===data.length-1;
+    if(last||(i%step===0&&span-i>=step))html+='<text x="'+x(i)+'" y="'+(h+49)+'" text-anchor="middle">'+d.epoch+'</text>';
+    html+='<circle cx="'+x(i)+'" cy="'+y(d.accuracy)+'" r="'+(last?5:data.length>50?1.8:3.5)+'" fill="#305ade"><title>Epoch '+d.epoch+' · '+pct(d.accuracy)+'</title></circle>';
+  });
+  svg.innerHTML=html;
+}
+for(const id of ['all','recent'])el(id).onclick=()=>{
+  recent=id==='recent';el('all').setAttribute('aria-pressed',!recent);el('recent').setAttribute('aria-pressed',recent);draw();
+};
+window.addEventListener('resize',draw);
+async function refresh(){
+  try{
+    const response=await fetch(shallow?'/shallow-metrics':strong?'/strong-metrics':depth?'/depth-metrics':compact?'/compact-metrics':'/metrics',{cache:'no-store'});
+    if(!response.ok)throw Error();
+    const d=await response.json(),live=['running','resumed'].includes(d.status);
+    if(!d.rows){el('state').textContent='Waiting for first epoch';setTimeout(refresh,5000);return}
+    if(compact)document.querySelector('.context').textContent='CIFAR-10  /  '+d.label+'  /  Seed 42';
+    if(strong&&d.baseline)document.querySelector('#alternatives small').textContent='Starting validation '+pct(d.baseline.accuracy)+' · Test goal above 92%';
+    el('state').textContent=d.status;el('state').classList.toggle('live',live);
+    el('epoch').textContent=d.epoch+' / '+d.epochs;
+    el('batch').textContent=compact?(live?'Epochs completed':'Last epoch'):live?'Batch '+d.iteration+' / '+d.batches:'Last epoch';
+    el('time').textContent='Checked '+new Date().toLocaleTimeString();
+    el('alternatives').hidden=!d.trials?.length;
+    el('selected').textContent=d.selected?'Selected by validation · '+(shallow?d.selected.depths+' · '+d.selected.dims:d.selected.blocks+' blocks')+' · '+(shallow?'Simulated 8-bit test accuracy ':'Official test accuracy ')+pct(d.selected.accuracy):'';
+    el('trials').innerHTML=(d.trials||[]).map(t=>'<tr><td>'+(depth?t.depths:t.blocks)+(t.phase==='Full fine-tuning'?' (tuned)':'')+'</td><td>'+pct(t.best)+'</td><td>'+(compact?t.width:pct(t.initial))+'</td><td>'+(t.params/1e6).toFixed(2)+'M</td><td>'+t.epoch+' / '+(t.epochs||2)+'</td></tr>').join('');
+    if(JSON.stringify(rows)!==JSON.stringify(d.rows)&&d.rows.length){
+      rows=d.rows;
+      const best=rows.reduce((a,b)=>a.accuracy>=b.accuracy?a:b),last=rows.at(-1);
+      el('latest').textContent=pct(last.accuracy);el('at').textContent='Epoch '+last.epoch;
+      el('best').textContent=pct(best.accuracy);el('bestAt').textContent='Epoch '+best.epoch;
+      el('rows').innerHTML=rows.slice().reverse().map(d=>'<tr><td>'+d.epoch+'</td><td>'+pct(d.accuracy)+'</td><td>'+pct(d.train)+'</td><td>'+d.loss.toFixed(4)+'</td></tr>').join('');
+      document.title=pct(last.accuracy)+' · '+(d.label||'Variant D');
+      draw();
+    }
+  }catch{el('state').className='';el('state').textContent='Disconnected · retrying'}
+  setTimeout(refresh,5000);
+}
+refresh();
+</script>
+</html>

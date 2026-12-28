@@ -1,0 +1,48 @@
+{
+  "stop_reason": "target_layernorm_count_reached",
+  "layernorm_count": 5,
+  "active_layernorms": [
+    "stages.1.0.norm",
+    "stages.1.1.norm",
+    "stages.2.1.norm",
+    "stages.2.4.norm",
+    "stages.3.1.norm"
+  ],
+  "validation": {
+    "accuracy": 92.34,
+    "correct": 4617,
+    "samples": 5000
+  },
+  "test": {
+    "accuracy": 91.71,
+    "correct": 9171,
+    "samples": 10000
+  },
+  "test_above_90_percent": true,
+  "target_layernorm_count": 5,
+  "target_count_met": true,
+  "validation_target_met": true,
+  "finetune_attempts_used": 3,
+  "accepted_steps": [
+    {
+      "method": "forced_count_recovery",
+      "removed": "stages.2.3.norm",
+      "accuracy": 93.18,
+      "layernorm_count": 7
+    },
+    {
+      "method": "forced_count_recovery",
+      "removed": "stages.3.0.norm",
+      "accuracy": 92.42,
+      "layernorm_count": 6
+    },
+    {
+      "method": "forced_count_recovery",
+      "removed": "stages.2.0.norm",
+      "accuracy": 92.34,
+      "layernorm_count": 5
+    }
+  ],
+  "best_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/five_layernorms/seed_42/best_checkpoint.pth",
+  "global_minimum_proven": false
+}

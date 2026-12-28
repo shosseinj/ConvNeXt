@@ -1,0 +1,41 @@
+{
+  "dims": [
+    96,
+    192,
+    224,
+    208
+  ],
+  "depths": [
+    0,
+    2,
+    4,
+    2
+  ],
+  "parent": "results/cifar10/depth_ttfs/seed_42/refined/best.pth",
+  "parameters": 3907123,
+  "macs": 342897184,
+  "seed": 42,
+  "epochs": 32,
+  "batch_size": 256,
+  "lr": [
+    6.5e-05,
+    0.00032
+  ],
+  "teacher": "results/cifar10/strong_ttfs/seed_42/teacher/best.pth",
+  "temperature": 2.0,
+  "distillation_alpha": 0.8,
+  "augmentation": "reflection crop, flip, color jitter, 25% CutMix (9-20 px), otherwise 80% cutout (7-11 px), fade in last 8 epochs",
+  "phase": "Stronger distillation",
+  "ema_decay": 0.992,
+  "weight_source": "ema",
+  "teacher_epoch": 28,
+  "teacher_validation": 93.98,
+  "teacher_views": "mean logits over augmented image and horizontal flip",
+  "baseline": {
+    "correct": 4568,
+    "samples": 5000,
+    "accuracy": 91.36,
+    "loss": 0.34209612011909485
+  },
+  "warmup": 2
+}

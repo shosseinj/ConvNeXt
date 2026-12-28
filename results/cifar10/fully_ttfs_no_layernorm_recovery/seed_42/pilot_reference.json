@@ -1,0 +1,16 @@
+{
+  "source_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/fully_ttfs_no_layernorm_calibration/seed_42/last_calibrated_checkpoint.pth",
+  "starting_validation_accuracy": 79.66,
+  "reference_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/fully_ttfs_no_layernorm_distilled/seed_42/best_checkpoint.pth",
+  "reference_validation_accuracy": 85.92,
+  "pilot_epochs": 10,
+  "first_epoch": 280,
+  "epoch_limit": 290,
+  "feature_blocks": [
+    "stages.2.0",
+    "stages.2.1",
+    "stages.2.2",
+    "stages.2.4"
+  ],
+  "continuation_criterion": "gain >=0.2 validation points over reference and all calibrated branches contributing"
+}

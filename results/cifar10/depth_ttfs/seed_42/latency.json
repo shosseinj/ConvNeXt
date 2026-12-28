@@ -1,0 +1,20 @@
+{
+  "device": "NVIDIA GeForce RTX 3060",
+  "precision": "FP32",
+  "batch_size": 1,
+  "warmup": 40,
+  "samples_per_model": 200,
+  "units": "ms",
+  "inputs": "synthetic times on device",
+  "timing": "synchronized wall clock, alternating, PyTorch eager mode",
+  "baseline": {
+    "path": "results/cifar10/compact_ttfs/seed_42/refined/best.pth",
+    "median": 2.029198,
+    "p90": 2.6120731
+  },
+  "selected": {
+    "path": "results/cifar10/depth_ttfs/seed_42/refined/best.pth",
+    "median": 2.5533805000000003,
+    "p90": 3.2337695999999996
+  }
+}

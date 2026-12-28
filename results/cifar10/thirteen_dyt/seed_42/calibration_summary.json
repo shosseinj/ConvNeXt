@@ -1,0 +1,94 @@
+{
+  "source_checkpoint": "/home/sharif/Music/ConvNeXt/best_checkpoint.pth",
+  "source_validation": {
+    "accuracy": 93.82,
+    "correct": 4691,
+    "samples": 5000
+  },
+  "calibrated_validation": {
+    "accuracy": 81.9,
+    "correct": 4095,
+    "samples": 5000
+  },
+  "training_only_calibration_images": 1024,
+  "modules": {
+    "stages.0.0.norm": {
+      "mse_before_optimization": 0.02110026776790619,
+      "mse_after": 0.0211065411567688,
+      "alpha": 0.5000928640365601,
+      "tokens": 16384
+    },
+    "stages.0.1.norm": {
+      "mse_before_optimization": 0.01017388142645359,
+      "mse_after": 0.010178059339523315,
+      "alpha": 0.4999649226665497,
+      "tokens": 16384
+    },
+    "stages.1.0.norm": {
+      "mse_before_optimization": 0.13242118060588837,
+      "mse_after": 0.13243412971496582,
+      "alpha": 0.49987363815307617,
+      "tokens": 16384
+    },
+    "stages.1.1.norm": {
+      "mse_before_optimization": 0.09531309455633163,
+      "mse_after": 0.0953492671251297,
+      "alpha": 0.49990755319595337,
+      "tokens": 16384
+    },
+    "stages.2.0.norm": {
+      "mse_before_optimization": 0.017364025115966797,
+      "mse_after": 0.01738234981894493,
+      "alpha": 0.49992600083351135,
+      "tokens": 16384
+    },
+    "stages.2.1.norm": {
+      "mse_before_optimization": 0.013327514752745628,
+      "mse_after": 0.013436824083328247,
+      "alpha": 0.5001609325408936,
+      "tokens": 16384
+    },
+    "stages.2.2.norm": {
+      "mse_before_optimization": 0.008661013096570969,
+      "mse_after": 0.008713485673069954,
+      "alpha": 0.49936443567276,
+      "tokens": 16384
+    },
+    "stages.2.3.norm": {
+      "mse_before_optimization": 0.012517094612121582,
+      "mse_after": 0.012522762641310692,
+      "alpha": 0.4994828999042511,
+      "tokens": 16384
+    },
+    "stages.2.4.norm": {
+      "mse_before_optimization": 0.007391179911792278,
+      "mse_after": 0.007400683127343655,
+      "alpha": 0.4997713267803192,
+      "tokens": 16384
+    },
+    "stages.2.5.norm": {
+      "mse_before_optimization": 0.011380749754607677,
+      "mse_after": 0.011376626789569855,
+      "alpha": 0.4987635612487793,
+      "tokens": 16384
+    },
+    "stages.3.0.norm": {
+      "mse_before_optimization": 0.011645792983472347,
+      "mse_after": 0.011630527675151825,
+      "alpha": 0.49694880843162537,
+      "tokens": 16384
+    },
+    "stages.3.1.norm": {
+      "mse_before_optimization": 0.022379904985427856,
+      "mse_after": 0.02235513925552368,
+      "alpha": 0.49084460735321045,
+      "tokens": 16384
+    },
+    "final_norm": {
+      "mse_before_optimization": 0.04346124082803726,
+      "mse_after": 0.014403152279555798,
+      "alpha": 0.17450551688671112,
+      "tokens": 1024
+    }
+  }
+}

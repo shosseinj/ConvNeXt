@@ -1,0 +1,7 @@
+{"batch": 128, "samples_per_second": 878.9, "peak_allocated_MiB": 2794}
+{"batch": 256, "samples_per_second": 914.9, "peak_allocated_MiB": 5394}
+{"batch": 256, "samples_per_second": 900.8, "peak_allocated_MiB": 5394}
+{"batch": 128, "samples_per_second": 915.3, "peak_allocated_MiB": 2795}
+{"batch": 128, "samples_per_second": 885.0, "peak_allocated_MiB": 2795}
+{"batch": 256, "samples_per_second": 909.7, "peak_allocated_MiB": 5395}
+{"median_images_per_second": {"128": 885.0, "256": 909.7}}

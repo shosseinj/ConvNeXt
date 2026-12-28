@@ -1,0 +1,146 @@
+{
+  "four": {
+    "depths": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "dims": [
+      48,
+      96,
+      192,
+      256
+    ],
+    "expansion": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "macs": 81308160,
+    "largest_tensor": 98304,
+    "parameters": 1546586,
+    "layers": 17,
+    "payload_bytes": 1574320,
+    "peak_live_maps_bytes": 196608,
+    "ideal_combined_bytes": 1770928,
+    "ideal_4KiB_blocks": 433,
+    "peak_layer_weight_bytes": 442368,
+    "macs_by_kind": {
+      "transition": 29638656,
+      "pointwise": 50855936,
+      "depthwise": 811008,
+      "classifier": 2560
+    },
+    "compute_only_ms_128_macs_100mhz": 6.3522
+  },
+  "five": {
+    "depths": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "dims": [
+      48,
+      96,
+      192,
+      256
+    ],
+    "expansion": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "macs": 100293120,
+    "largest_tensor": 98304,
+    "parameters": 1844378,
+    "layers": 20,
+    "payload_bytes": 1880176,
+    "peak_live_maps_bytes": 196608,
+    "ideal_combined_bytes": 2076784,
+    "ideal_4KiB_blocks": 508,
+    "peak_layer_weight_bytes": 442368,
+    "macs_by_kind": {
+      "transition": 29638656,
+      "pointwise": 69730304,
+      "depthwise": 921600,
+      "classifier": 2560
+    },
+    "compute_only_ms_128_macs_100mhz": 7.8354
+  },
+  "shift": {
+    "depths": [
+      0,
+      2,
+      2,
+      1
+    ],
+    "dims": [
+      48,
+      96,
+      192,
+      256
+    ],
+    "expansion": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "macs": 104790528,
+    "largest_tensor": 73728,
+    "parameters": 1891178,
+    "layers": 20,
+    "payload_bytes": 1928992,
+    "peak_live_maps_bytes": 122880,
+    "ideal_combined_bytes": 2051872,
+    "ideal_4KiB_blocks": 501,
+    "peak_layer_weight_bytes": 442368,
+    "macs_by_kind": {
+      "transition": 29638656,
+      "pointwise": 74448896,
+      "depthwise": 700416,
+      "classifier": 2560
+    },
+    "compute_only_ms_128_macs_100mhz": 8.18676
+  },
+  "small": {
+    "depths": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "dims": [
+      32,
+      64,
+      96,
+      128
+    ],
+    "expansion": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "macs": 25640192,
+    "largest_tensor": 65536,
+    "parameters": 351946,
+    "layers": 20,
+    "payload_bytes": 365904,
+    "peak_live_maps_bytes": 131072,
+    "ideal_combined_bytes": 496976,
+    "ideal_4KiB_blocks": 122,
+    "peak_layer_weight_bytes": 110592,
+    "macs_by_kind": {
+      "transition": 10911744,
+      "pointwise": 14155776,
+      "depthwise": 571392,
+      "classifier": 1280
+    },
+    "compute_only_ms_128_macs_100mhz": 2.00314
+  }
+}

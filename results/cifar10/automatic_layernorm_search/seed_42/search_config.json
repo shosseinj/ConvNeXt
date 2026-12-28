@@ -1,0 +1,12 @@
+{
+  "checkpoint": "./best_checkpoint.pth",
+  "data_path": "./dataset/_canonical",
+  "output_dir": "./results/cifar10/automatic_layernorm_search/seed_42",
+  "target_validation": 91.0,
+  "max_finetune_attempts": 3,
+  "finetune_epochs": 5,
+  "max_candidate_drop": 3.0,
+  "lr": 5e-05,
+  "batch_size": 128,
+  "num_workers": 4
+}

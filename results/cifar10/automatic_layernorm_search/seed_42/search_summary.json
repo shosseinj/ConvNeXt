@@ -1,0 +1,67 @@
+{
+  "stop_reason": "no_near_target_candidate_within_bounded_recovery_policy",
+  "layernorm_count": 8,
+  "active_layernorms": [
+    "stages.1.0.norm",
+    "stages.1.1.norm",
+    "stages.2.0.norm",
+    "stages.2.1.norm",
+    "stages.2.3.norm",
+    "stages.2.4.norm",
+    "stages.3.0.norm",
+    "stages.3.1.norm"
+  ],
+  "validation": {
+    "accuracy": 93.0,
+    "correct": 4650,
+    "samples": 5000
+  },
+  "test": {
+    "accuracy": 92.48,
+    "correct": 9248,
+    "samples": 10000
+  },
+  "test_above_90_percent": true,
+  "finetune_attempts_used": 1,
+  "accepted_steps": [
+    {
+      "method": "direct_removal",
+      "removed": "stages.0.0.norm",
+      "accuracy": 93.82,
+      "correct": 4691,
+      "samples": 5000,
+      "layernorm_count": 12
+    },
+    {
+      "method": "direct_removal",
+      "removed": "stages.0.1.norm",
+      "accuracy": 93.84,
+      "correct": 4692,
+      "samples": 5000,
+      "layernorm_count": 11
+    },
+    {
+      "method": "direct_removal",
+      "removed": "final_norm",
+      "accuracy": 93.42,
+      "correct": 4671,
+      "samples": 5000,
+      "layernorm_count": 10
+    },
+    {
+      "method": "direct_removal",
+      "removed": "stages.2.2.norm",
+      "accuracy": 91.6,
+      "correct": 4580,
+      "samples": 5000,
+      "layernorm_count": 9
+    },
+    {
+      "method": "recovery",
+      "removed": "stages.2.5.norm",
+      "accuracy": 93.0
+    }
+  ],
+  "best_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/automatic_layernorm_search/seed_42/best_checkpoint.pth",
+  "global_minimum_proven": false
+}

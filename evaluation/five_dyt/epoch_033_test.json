@@ -1,0 +1,33 @@
+{
+  "checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/five_dyt/seed_42/best_checkpoint.pth",
+  "checkpoint_epoch": 33,
+  "layernorm_count": 0,
+  "dyt_count": 5,
+  "training_epoch_metrics": {
+    "loss": 0.11478036516507467,
+    "classification_loss": 0.2139508254978392,
+    "weighted_classification_loss": 0.06418525037368139,
+    "distillation_loss": 0.07227873648140165,
+    "weighted_distillation_loss": 0.050595114733775454,
+    "feature_loss": 0.0,
+    "weighted_feature_loss": 0.0,
+    "delay_regularization": 0.09894107593960232,
+    "weighted_delay_regularization": 0.0,
+    "total_loss": 0.11478036516507467,
+    "accuracy": 97.5111111111111,
+    "samples": 45000,
+    "seconds": 91.32009863853455
+  },
+  "validation": {
+    "accuracy": 93.46,
+    "correct": 4673,
+    "samples": 5000
+  },
+  "test": {
+    "accuracy": 92.75,
+    "correct": 9275,
+    "samples": 10000
+  },
+  "tta": false,
+  "note": "Training metric is logged on augmented training batches during this epoch. Test is an interim measurement and does not select checkpoints."
+}

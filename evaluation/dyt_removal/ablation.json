@@ -1,0 +1,61 @@
+{
+  "checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/five_dyt/seed_42/best_checkpoint.pth",
+  "source_epoch": 24,
+  "baseline": {
+    "accuracy": 93.26,
+    "correct": 4663,
+    "samples": 5000
+  },
+  "dyt_count": 5,
+  "sites": [
+    "stages.1.0.norm",
+    "stages.1.1.norm",
+    "stages.2.1.norm",
+    "stages.2.4.norm",
+    "stages.3.1.norm"
+  ],
+  "validation_only": true,
+  "tta": false,
+  "candidates": [
+    {
+      "removed": "stages.2.1.norm",
+      "dyt_count": 4,
+      "accuracy": 70.0,
+      "correct": 3500,
+      "samples": 5000,
+      "drop_percentage_points": 23.26
+    },
+    {
+      "removed": "stages.1.1.norm",
+      "dyt_count": 4,
+      "accuracy": 51.02,
+      "correct": 2551,
+      "samples": 5000,
+      "drop_percentage_points": 42.24
+    },
+    {
+      "removed": "stages.1.0.norm",
+      "dyt_count": 4,
+      "accuracy": 41.76,
+      "correct": 2088,
+      "samples": 5000,
+      "drop_percentage_points": 51.5
+    },
+    {
+      "removed": "stages.2.4.norm",
+      "dyt_count": 4,
+      "accuracy": 40.46,
+      "correct": 2023,
+      "samples": 5000,
+      "drop_percentage_points": 52.8
+    },
+    {
+      "removed": "stages.3.1.norm",
+      "dyt_count": 4,
+      "accuracy": 25.92,
+      "correct": 1296,
+      "samples": 5000,
+      "drop_percentage_points": 67.34
+    }
+  ]
+}

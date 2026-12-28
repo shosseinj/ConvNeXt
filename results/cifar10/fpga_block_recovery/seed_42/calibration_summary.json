@@ -1,0 +1,16 @@
+{
+  "source_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/fpga_compression/seed_42/recovery_initial_checkpoint.pth",
+  "source_validation": {
+    "accuracy": 92.58,
+    "correct": 4629,
+    "samples": 5000
+  },
+  "calibrated_validation": {
+    "accuracy": 92.58,
+    "correct": 4629,
+    "samples": 5000
+  },
+  "training_only_calibration_images": 0,
+  "modules": {},
+  "method": "resume_existing_dyt_weights"
+}

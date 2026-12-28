@@ -1,0 +1,425 @@
+Implement, validate and train ONLY the W167 Spiking ConvNeXt model for CIFAR-10 in my current training repository. I need a complete PyTorch checkpoint for later FPGA conversion. Work in a new directory and preserve existing code, runs and checkpoints. Make the changes and run the checks, do not stop at a plan. This prompt contains the entire target layout. Save the JSON at the end as W167.json and write the validator yourself. No attached files are required.
+
+1. Find the latest working TTFS + DyT training code, input encoding, forward pass, evaluation and checkpoint writer. Use the actual project implementation. Older shosseinj/SpikingConvNeXt defaults may differ. The original full training checkpoint has depths [2,2,6,2], dims [96,192,384,768], 172 model tensors and 13 DyT units. Its SHA256 is 825a8325ac3751875fca745a6b2dd970058314fbc82c90ae8a3291cfcf509398. Inspect it with torch.load(..., map_location="cpu", weights_only=True) if available. Its weights are optional for training from scratch. If critical TTFS, DyT or preprocessing semantics cannot be recovered, identify exactly what is missing and complete independent work. Do not silently substitute ANN, LIF, LayerNorm or dummy parameters.
+
+2. Use the architecture in the JSON below. depths counts complete residual blocks per stage. dims counts output channels per stage. Keep all four stage indices.
+- RGB input N x 3 x 32 x 32. Dense 3x3 stem with bias, stride 1, padding 1. Stage 0 is identity with zero blocks. Output N x 32 x 32 x 32.
+- Down0 maps 32 to 64 channels at 16x16, then one Stage 1 block.
+- Down1 maps 64 to 64 channels at 8x8, then two Stage 2 blocks. Do not skip spatial downsampling when widths match.
+- Down2 maps 64 to 128 channels at 4x4, then two Stage 3 blocks.
+- All transitions use 3x3 TTFS convolutions with stride 2 and padding 1. Each block uses 3x3 depthwise TTFS convolution with groups=C, DyT, continuous TTFS PW1 from C to 4C, TTFS PW2 back to C and elementwise minimum of branch and input spike times. Keep signed weights. Use the original score conversion, 4x4 global average pooling, final DyT and 10-class head in the original forward order. The historical layernorm_blocks field lists the five DyT blocks. Include final_norm for six DyT units total. Check empty stages, repeated widths, schedules, initialization and calibration for hard-coded assumptions.
+
+3. Preserve the full model state. model_shapes specifies the expected 81 FP32 tensors. Keep all weights, biases, block gamma, DyT alpha/weight/bias, stem, final normalization and classifier. Report any necessary differences and provide a lossless mapping. Never silently drop keys or fabricate tensors. Document which biases and gamma terms affect inference because the previous hardware exporter skipped some of them.
+- Include three downsample D_conv tensors and five sets of dwconv.D_conv, D_mid (4C), D_out (C). All 18 raw delay tensors must be trainable, registered, saved and in the optimizer. For t_min=0 and t_max=1 use effective_delay = 0.9 * sigmoid(raw_delay). Preserve raw parameters, record max_delay, units, initialization and formula. Avoid applying sigmoid twice. Keep the four stage_delays entries aligned with stage IDs.
+- Deliver exactly ONE file named best_W167.pth. Local scripts and working files are fine. Do not require the recipient to receive a separate JSON, source tree, ZIP, log, weights file or sample file. Use torch.save with standard ZIP serialization. Store a plain dictionary readable via torch.load(path, map_location="cpu", weights_only=True, mmap=True). Use only plain built-in containers, primitive values and tensors. No pickled modules, custom objects or NumPy objects.
+- Preserve all 17 original top-level fields in reference_fields below. Use model for the actual best validation state_dict, unwrapped, CPU FP32, no module. prefix, exact names and shapes, no additional metadata inside model. architecture must describe the actual new network using all specified fields. Save args as a plain dict of resolved settings including the new depths/dims, actual TTFS settings, augmentation, split and training options. Do not copy stale values, private paths or credentials. Include real epoch, best_epoch, best_val_accuracy in percent, best_validation, epochs_without_improvement, optimizer, scheduler, scaler, ema, ema_decay, dyt_configuration, dyt_initialization, torch_rng_state and cuda_rng_state. Capture training states at the selected epoch; use None for disabled optional features as appropriate. Record the actual DyT initialization and calibration. If EMA is used, model must contain the exact evaluated weights and metadata must distinguish the training and EMA states.
+- Add ONE extra top-level dictionary fpga_handoff as described in step 6. Preserve the reference field names and meaning. The old FPGA exporter hard-codes a different architecture. Do not pad the state to 172 tensors or attempt to use the old exporter unchanged.
+
+4. BEFORE long training, write a local validator that loads with the exact safe CPU call above. Validate metadata, architecture, key names, shapes, FP32 dtype and finiteness against W167.json. Reject missing or extra model keys. Check 81 tensors, 18 raw delays, six DyT units and 495648 convolution/linear weight elements excluding normalization, delays and biases. Run a real training batch, log stage shapes via hooks, verify finite logits and gradients, check optimizer membership and gradient connectivity of all 18 delays, investigate persistent zero gradients. Save and validate a real temporary smoke checkpoint. Rebuild a fresh model from saved metadata, strict=True reload, then compare all ten eval logits before and after reload on fixed inputs with a documented FP32 tolerance. Repeat for the best final checkpoint. Layout alone cannot validate inference.
+
+5. When checks pass and GPU and data are available, launch training using the actual project entry point. Use reference_args as starting settings, seed and split_seed 42, reserve 5,000 training examples for validation. Select the best model on validation only. Evaluate it on the official 10,000-image CIFAR-10 test set. Use the existing distillation recipe only with a verified compatible teacher, otherwise train from scratch and document the change. Never load incompatible larger weights with strict=False. If blocked, provide the exact runnable commands for smoke test, training, resume and evaluation, and state what actually ran.
+
+6. Embed the following in ckpt["fpga_handoff"] inside the same file:
+- Schema version, ID W167, code revision if available, relevant software versions, seed, split, class order, selected weight source, actual validation and official test results with sample counts, units and selection criterion.
+- Exact deterministic RGB preprocessing, layout, dtype, range, scaling, mean/std if used, and TTFS encoding. Record actual inference equations, constants, operation order, delay mapping and units, thresholds, tie handling, no-spike convention, padding, clipping, DyT formula, residual min, pooling, time-to-score conversion and classifier. Identify inference-active and inactive keys. Document any differences from the reference. Include minimal self-contained inference/reconstruction source as plain UTF-8 text where project-specific operators are needed, with their local dependencies and version requirements. Exclude secrets, machine-specific paths and dataset files. Never auto-execute embedded text when loading.
+- golden: for at least 32 fixed official CIFAR-10 test samples after model selection, embed indices, labels, raw RGB uint8 NHWC, actual preprocessed input FP32 NCHW, FP32 logits [N,10] before softmax, and predictions as CPU tensors. Include named stem, stage and pre-head outputs for the first two samples with layouts. Use eval mode and disable stochastic augmentation and autocast for this check.
+- Verification: reopen the final single file in a clean process. Check required fields, rebuild with strict=True, reproduce preprocessing from embedded RGB and compare predictions, all scores and saved intermediate outputs against the original evaluated model. Report max absolute differences, tolerances and failures. Verify the physically saved final file after the last write. Do not mark incomplete or failed runs as ready. Only the verified best_W167.pth is to be handed off. Print the file path, SHA256, accuracy and check status in the console. Do not send anything externally. Hardware conversion, calibration for integer inference and board measurements remain with the FPGA team.
+
+W167.json follows
+{
+  "architecture": {
+    "num_classes": 10,
+    "dims": [
+      32,
+      64,
+      64,
+      128
+    ],
+    "depths": [
+      0,
+      1,
+      2,
+      2
+    ],
+    "input_resolution": [
+      32,
+      32
+    ],
+    "depthwise_kernel_size": 3,
+    "dwconv_mode": "ttfs",
+    "downsample_mode": "ttfs",
+    "residual_operator": "min",
+    "force_positive_weights": false,
+    "force_positive_pointwise_weights": false,
+    "pointwise_weight_parameterization": "signed",
+    "pw2_mode": "ttfs",
+    "ttfs_norm_mode": "none",
+    "final_score_norm": true,
+    "downsample_kernel_size": 3,
+    "downsample_stride": 2,
+    "downsample_padding": 1,
+    "stage_delays": [
+      0.05,
+      0.02,
+      0.01,
+      0.01
+    ],
+    "delay_parameterization": "max_delay * sigmoid(raw_delay)",
+    "stem": {
+      "in_channels": 3,
+      "out_channels": 32,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    "layernorm_blocks": [
+      "stages.1.0",
+      "stages.2.0",
+      "stages.2.1",
+      "stages.3.0",
+      "stages.3.1"
+    ],
+    "normalization_type": "dyt"
+  },
+  "reference_args": {
+    "pw1_mode": "continuous TTFS",
+    "t_min": 0.0,
+    "t_max": 1.0,
+    "ttfs_surrogate_slope": 0.05,
+    "seed": 42,
+    "split_seed": 42,
+    "val_size": 5000,
+    "lr": 0.0001,
+    "min_lr": 1e-06,
+    "epochs": 150,
+    "batch_size": 128,
+    "weight_decay": 0.05,
+    "warmup_epochs": 10,
+    "early_stopping_patience": 30,
+    "head_dropout": 0.1,
+    "randaugment": true,
+    "distillation_alpha": 0.7,
+    "distillation_temperature": 2.0,
+    "conv_delay_lr": null,
+    "delay_regularization_weight": 0.0,
+    "lr_scheduler_patience": 6,
+    "lr_scheduler_factor": 0.5,
+    "early_stopping_min_delta": 0.05,
+    "ema": false,
+    "label_smoothing": 0.0,
+    "spike_dropout": 0.0,
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "randaugment_num_ops": 2,
+    "randaugment_magnitude": 5,
+    "random_erasing": 0.0,
+    "grad_clip": 5.0,
+    "drop_path": 0.0,
+    "init_delay": 0.0,
+    "amp": true,
+    "crop_padding": 4,
+    "feature_distillation_weight": 0.0
+  },
+  "model_shapes": {
+    "downsample_layers.0.0.weight": [
+      32,
+      3,
+      3,
+      3
+    ],
+    "downsample_layers.0.0.bias": [
+      32
+    ],
+    "head.weight": [
+      10,
+      128
+    ],
+    "head.bias": [
+      10
+    ],
+    "final_norm.alpha": [
+      1
+    ],
+    "final_norm.weight": [
+      128
+    ],
+    "final_norm.bias": [
+      128
+    ],
+    "downsample_layers.1.0.conv.weight": [
+      64,
+      32,
+      3,
+      3
+    ],
+    "downsample_layers.1.0.conv.bias": [
+      64
+    ],
+    "downsample_layers.1.0.D_conv": [
+      64
+    ],
+    "stages.1.0.gamma": [
+      64
+    ],
+    "stages.1.0.D_out": [
+      64
+    ],
+    "stages.1.0.dwconv.D_conv": [
+      64
+    ],
+    "stages.1.0.dwconv.conv.bias": [
+      64
+    ],
+    "stages.1.0.pw2.bias": [
+      64
+    ],
+    "stages.1.0.norm.weight": [
+      64
+    ],
+    "stages.1.0.norm.bias": [
+      64
+    ],
+    "stages.1.0.D_mid": [
+      256
+    ],
+    "stages.1.0.pw1.bias": [
+      256
+    ],
+    "stages.1.0.dwconv.conv.weight": [
+      64,
+      1,
+      3,
+      3
+    ],
+    "stages.1.0.pw1.weight": [
+      256,
+      64
+    ],
+    "stages.1.0.pw2.weight": [
+      64,
+      256
+    ],
+    "stages.1.0.norm.alpha": [
+      1
+    ],
+    "downsample_layers.2.0.conv.weight": [
+      64,
+      64,
+      3,
+      3
+    ],
+    "downsample_layers.2.0.conv.bias": [
+      64
+    ],
+    "downsample_layers.2.0.D_conv": [
+      64
+    ],
+    "stages.2.0.gamma": [
+      64
+    ],
+    "stages.2.0.D_out": [
+      64
+    ],
+    "stages.2.0.dwconv.D_conv": [
+      64
+    ],
+    "stages.2.0.dwconv.conv.bias": [
+      64
+    ],
+    "stages.2.0.pw2.bias": [
+      64
+    ],
+    "stages.2.0.norm.weight": [
+      64
+    ],
+    "stages.2.0.norm.bias": [
+      64
+    ],
+    "stages.2.0.D_mid": [
+      256
+    ],
+    "stages.2.0.pw1.bias": [
+      256
+    ],
+    "stages.2.0.dwconv.conv.weight": [
+      64,
+      1,
+      3,
+      3
+    ],
+    "stages.2.0.pw1.weight": [
+      256,
+      64
+    ],
+    "stages.2.0.pw2.weight": [
+      64,
+      256
+    ],
+    "stages.2.0.norm.alpha": [
+      1
+    ],
+    "stages.2.1.gamma": [
+      64
+    ],
+    "stages.2.1.D_out": [
+      64
+    ],
+    "stages.2.1.dwconv.D_conv": [
+      64
+    ],
+    "stages.2.1.dwconv.conv.bias": [
+      64
+    ],
+    "stages.2.1.pw2.bias": [
+      64
+    ],
+    "stages.2.1.norm.weight": [
+      64
+    ],
+    "stages.2.1.norm.bias": [
+      64
+    ],
+    "stages.2.1.D_mid": [
+      256
+    ],
+    "stages.2.1.pw1.bias": [
+      256
+    ],
+    "stages.2.1.dwconv.conv.weight": [
+      64,
+      1,
+      3,
+      3
+    ],
+    "stages.2.1.pw1.weight": [
+      256,
+      64
+    ],
+    "stages.2.1.pw2.weight": [
+      64,
+      256
+    ],
+    "stages.2.1.norm.alpha": [
+      1
+    ],
+    "downsample_layers.3.0.conv.weight": [
+      128,
+      64,
+      3,
+      3
+    ],
+    "downsample_layers.3.0.conv.bias": [
+      128
+    ],
+    "downsample_layers.3.0.D_conv": [
+      128
+    ],
+    "stages.3.0.gamma": [
+      128
+    ],
+    "stages.3.0.D_out": [
+      128
+    ],
+    "stages.3.0.dwconv.D_conv": [
+      128
+    ],
+    "stages.3.0.dwconv.conv.bias": [
+      128
+    ],
+    "stages.3.0.pw2.bias": [
+      128
+    ],
+    "stages.3.0.norm.weight": [
+      128
+    ],
+    "stages.3.0.norm.bias": [
+      128
+    ],
+    "stages.3.0.D_mid": [
+      512
+    ],
+    "stages.3.0.pw1.bias": [
+      512
+    ],
+    "stages.3.0.dwconv.conv.weight": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "stages.3.0.pw1.weight": [
+      512,
+      128
+    ],
+    "stages.3.0.pw2.weight": [
+      128,
+      512
+    ],
+    "stages.3.0.norm.alpha": [
+      1
+    ],
+    "stages.3.1.gamma": [
+      128
+    ],
+    "stages.3.1.D_out": [
+      128
+    ],
+    "stages.3.1.dwconv.D_conv": [
+      128
+    ],
+    "stages.3.1.dwconv.conv.bias": [
+      128
+    ],
+    "stages.3.1.pw2.bias": [
+      128
+    ],
+    "stages.3.1.norm.weight": [
+      128
+    ],
+    "stages.3.1.norm.bias": [
+      128
+    ],
+    "stages.3.1.D_mid": [
+      512
+    ],
+    "stages.3.1.pw1.bias": [
+      512
+    ],
+    "stages.3.1.dwconv.conv.weight": [
+      128,
+      1,
+      3,
+      3
+    ],
+    "stages.3.1.pw1.weight": [
+      512,
+      128
+    ],
+    "stages.3.1.pw2.weight": [
+      128,
+      512
+    ],
+    "stages.3.1.norm.alpha": [
+      1
+    ]
+  },
+  "reference_fields": [
+    "model",
+    "architecture",
+    "args",
+    "epoch",
+    "best_epoch",
+    "best_val_accuracy",
+    "best_validation",
+    "epochs_without_improvement",
+    "optimizer",
+    "scheduler",
+    "scaler",
+    "ema",
+    "ema_decay",
+    "dyt_configuration",
+    "dyt_initialization",
+    "torch_rng_state",
+    "cuda_rng_state"
+  ]
+}

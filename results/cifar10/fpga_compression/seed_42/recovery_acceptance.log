@@ -1,0 +1,99 @@
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+{
+  "accepted": false,
+  "required_validation_accuracy": 93.8,
+  "required_test_accuracy": 93.13,
+  "validation": {
+    "accuracy": 93.8,
+    "correct": 4690,
+    "samples": 5000
+  },
+  "test": {
+    "accuracy": 92.93,
+    "correct": 9293,
+    "samples": 10000
+  },
+  "recovery_cost": {
+    "blocks": 9,
+    "stage_depths": [
+      0,
+      2,
+      5,
+      2
+    ],
+    "dyt_count": 10,
+    "layernorm_count": 0,
+    "parameters": 19515668,
+    "dense_macs_per_image": 811752960,
+    "dyt_elements_per_image": 246528,
+    "parameter_storage_mib": {
+      "32": 74.44636535644531,
+      "16": 37.223182678222656,
+      "8": 18.611591339111328
+    },
+    "storage_note": "16/8-bit sizes are estimates only; quantization accuracy has not been verified.",
+    "cost_note": "Dense MAC proxy; excludes DyT, comparisons, additions, data movement, and FPGA scheduling.",
+    "per_block": [
+      {
+        "name": "stages.1.0",
+        "dense_macs": 75939840,
+        "parameters": 299521,
+        "dyt_elements": 49152
+      },
+      {
+        "name": "stages.1.1",
+        "dense_macs": 75939840,
+        "parameters": 299521,
+        "dyt_elements": 49152
+      },
+      {
+        "name": "stages.2.0",
+        "dense_macs": 75718656,
+        "parameters": 1188865,
+        "dyt_elements": 24576
+      },
+      {
+        "name": "stages.2.1",
+        "dense_macs": 75718656,
+        "parameters": 1188865,
+        "dyt_elements": 24576
+      },
+      {
+        "name": "stages.2.2",
+        "dense_macs": 75718656,
+        "parameters": 1188865,
+        "dyt_elements": 24576
+      },
+      {
+        "name": "stages.2.3",
+        "dense_macs": 75718656,
+        "parameters": 1188865,
+        "dyt_elements": 24576
+      },
+      {
+        "name": "stages.2.4",
+        "dense_macs": 75718656,
+        "parameters": 1188865,
+        "dyt_elements": 24576
+      },
+      {
+        "name": "stages.3.0",
+        "dense_macs": 75608064,
+        "parameters": 4737025,
+        "dyt_elements": 12288
+      },
+      {
+        "name": "stages.3.1",
+        "dense_macs": 75608064,
+        "parameters": 4737025,
+        "dyt_elements": 12288
+      }
+    ]
+  },
+  "checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/fpga_block_recovery/seed_42/best_checkpoint.pth",
+  "best_epoch": 4,
+  "tta": false
+}

@@ -18,7 +18,11 @@ from torch.utils.data import DataLoader, Dataset, Subset
 from torchvision import datasets, transforms
 from torchvision.datasets.folder import default_loader
 
-from models.convnext import ConvNeXtSpiking
+from models.convnext import ConvNeXtSpiking, configure_ttfs_surrogate
+from ttfs_features import (
+    branch_activity, clear_feature_capture, configure_feature_capture,
+    intermediate_feature_loss,
+)
 
 # The repository already has a root-level utils.py. Importing the requested
 # tracker directory explicitly avoids shadowing that existing module.
@@ -39,14 +43,19 @@ def str2bool(value):
     raise argparse.ArgumentTypeError("Boolean expected")
 
 
-def four_int_tuple(value):
+def four_int_tuple(value, *, allow_empty_stages=False):
     try:
         parsed = tuple(int(item.strip()) for item in str(value).split(","))
     except ValueError as error:
         raise argparse.ArgumentTypeError(
             "Expected four comma-separated integers"
         ) from error
-    if len(parsed) != 4 or any(item <= 0 for item in parsed):
+    if allow_empty_stages:
+        if len(parsed) != 4 or min(parsed) < 0 or not any(parsed):
+            raise argparse.ArgumentTypeError(
+                "Expected four nonnegative stage depths with at least one block"
+            )
+    elif len(parsed) != 4 or any(item <= 0 for item in parsed):
         raise argparse.ArgumentTypeError(
             "Expected exactly four positive comma-separated integers"
         )
@@ -168,7 +177,7 @@ def resolve_experiment_identity(dataset, experiment_name, seed, output_dir):
     return full_name, resolved_output_dir
 
 
-def args_parser():
+def args_parser(argv=None):
     parser = argparse.ArgumentParser(
         "Continuous TTFS ConvNeXt on native CIFAR and Tiny ImageNet datasets"
     )
@@ -179,6 +188,14 @@ def args_parser():
     checkpoint_group.add_argument("--pretrained_checkpoint", default="")
     checkpoint_group.add_argument("--ann_pretrained_checkpoint", default="")
     checkpoint_group.add_argument("--constrained_finetune_checkpoint", default="")
+    checkpoint_group.add_argument(
+        "--no_layernorm_finetune_checkpoint", default="",
+        help="Fine-tune a matched TTFS checkpoint after removing all LayerNorm parameters.",
+    )
+    parser.add_argument(
+        "--reset_lr_schedule", type=str2bool, default=False,
+        help="With --resume, retain optimizer moments but restart learning rates, scheduler, and early-stopping patience.",
+    )
     parser.add_argument("--experiment_name", default="")
     parser.add_argument("--experiment_notes", default="")
     parser.add_argument("--dataset", type=dataset_name, default="cifar10")
@@ -206,6 +223,22 @@ def args_parser():
         default="none",
     )
     parser.add_argument("--final_score_norm", type=str2bool, default=False)
+    parser.add_argument("--normalization_type", choices=("layernorm", "dyt"), default="layernorm")
+    parser.add_argument(
+        "--layernorm_blocks", default=None,
+        type=lambda value: tuple(name.strip() for name in value.split(",") if name.strip()),
+        help="Optional block names, e.g. stages.1.0; overrides block normalization globally.",
+    )
+    parser.add_argument(
+        "--ttfs_surrogate_slope", type=float, default=0.0,
+        help="Training-only gradient leak for saturated TTFS cutoffs and min residuals; forward spike times remain hard.",
+    )
+    parser.add_argument("--teacher_checkpoint", default="")
+    parser.add_argument("--distillation_alpha", type=float, default=0.7)
+    parser.add_argument("--distillation_temperature", type=float, default=2.0)
+    parser.add_argument("--feature_distillation_weight", type=float, default=0.0)
+    parser.add_argument("--feature_distillation_blocks", default="")
+    parser.add_argument("--monitor_branch_activity", type=str2bool, default=False)
     parser.add_argument("--download", type=str2bool, default=False)
     parser.add_argument("--epochs", type=int, default=300)
     parser.add_argument("--batch_size", type=int, default=128)
@@ -234,7 +267,8 @@ def args_parser():
     parser.add_argument("--random_erasing", type=float, default=0.0)
     parser.add_argument("--early_stopping_patience", type=int, default=30)
     parser.add_argument("--dims", type=four_int_tuple, default="96,192,384,768")
-    parser.add_argument("--depths", type=four_int_tuple, default="2,2,6,2")
+    parser.add_argument("--depths", type=lambda value: four_int_tuple(
+        value, allow_empty_stages=True), default="2,2,6,2")
     parser.add_argument("--dw_kernel_size", type=int, choices=(3, 5, 7), default=3)
     parser.add_argument(
         "--dwconv_mode", choices=("dense", "ttfs"), default="ttfs"
@@ -263,7 +297,7 @@ def args_parser():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--val_size", type=int, default=None)
     parser.add_argument("--print_freq", type=int, default=50)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     selected_dataset = dataset_metadata(args.dataset)
     args.dataset_display_name = selected_dataset["display_name"]
     args.num_classes = selected_dataset["num_classes"]
@@ -326,6 +360,7 @@ def args_parser():
         args.pretrained_checkpoint
         or args.ann_pretrained_checkpoint
         or args.constrained_finetune_checkpoint
+        or args.no_layernorm_finetune_checkpoint
     ):
         parser.error(
             "Softplus pointwise weights must be trained from scratch; only a "
@@ -333,6 +368,22 @@ def args_parser():
         )
     if not 0.0 <= args.ema_decay < 1.0:
         parser.error("--ema_decay must be in [0,1)")
+    if args.reset_lr_schedule and not args.resume:
+        parser.error("--reset_lr_schedule requires --resume")
+    if not 0.0 <= args.ttfs_surrogate_slope <= 1.0:
+        parser.error("--ttfs_surrogate_slope must be in [0,1]")
+    if not 0.0 <= args.distillation_alpha <= 1.0:
+        parser.error("--distillation_alpha must be in [0,1]")
+    if not math.isfinite(args.distillation_temperature) or args.distillation_temperature <= 0.0:
+        parser.error("--distillation_temperature must be finite and positive")
+    if args.teacher_checkpoint and args.distillation_alpha == 0.0:
+        parser.error("--teacher_checkpoint requires positive --distillation_alpha")
+    if not math.isfinite(args.feature_distillation_weight) or args.feature_distillation_weight < 0.0:
+        parser.error("--feature_distillation_weight must be finite and nonnegative")
+    if args.feature_distillation_weight > 0.0 and (
+        not args.teacher_checkpoint or not args.feature_distillation_blocks.strip()
+    ):
+        parser.error("Feature distillation requires a teacher and comma-separated block names")
     return args
 
 
@@ -435,6 +486,21 @@ def apply_warmup_learning_rates(optimizer, epoch, warmup_epochs):
         group["lr"] = group.get("target_lr", group["lr"]) * scale
 
 
+def restore_optimizer_and_scheduler(optimizer, scheduler, checkpoint, args):
+    requested_lrs = [group["target_lr"] for group in optimizer.param_groups]
+    optimizer.load_state_dict(checkpoint["optimizer"])
+    reset_schedule = getattr(args, "reset_lr_schedule", False)
+    if not reset_schedule and "scheduler" in checkpoint:
+        scheduler.load_state_dict(checkpoint["scheduler"])
+    else:
+        for group, learning_rate in zip(optimizer.param_groups, requested_lrs):
+            group["lr"] = learning_rate
+            group["target_lr"] = learning_rate
+        scheduler.best = checkpoint.get("best_val_accuracy", -float("inf"))
+        scheduler._last_lr = requested_lrs
+    return reset_schedule
+
+
 def build_loaders(args):
     metadata = dataset_metadata(args.dataset)
     input_resolution = metadata["input_resolution"]
@@ -470,6 +536,21 @@ def build_loaders(args):
             train_dataset.class_to_idx,
             transform=eval_transform,
         )
+    elif args.dataset == "cifar10" and (Path(args.data_path) / "train").is_dir():
+        root = Path(args.data_path)
+        train_dataset = datasets.ImageFolder(root / "train", transform=train_transform)
+        validation_dataset = datasets.ImageFolder(root / "train", transform=eval_transform)
+        test_dataset = datasets.ImageFolder(root / "test", transform=eval_transform)
+        expected_classes = (
+            "airplane", "automobile", "bird", "cat", "deer",
+            "dog", "frog", "horse", "ship", "truck",
+        )
+        for split in (train_dataset, validation_dataset, test_dataset):
+            if tuple(split.classes) != expected_classes:
+                raise ValueError(
+                    f"CIFAR-10 folders must use class order {expected_classes}; "
+                    f"found {tuple(split.classes)} in {split.root}"
+                )
     else:
         dataset_class = metadata["dataset_class"]
         train_dataset = dataset_class(
@@ -545,6 +626,8 @@ def make_model(args):
         spike_dropout=args.spike_dropout,
         pw2_mode=args.pw2_mode,
         ttfs_norm_mode=args.ttfs_norm_mode,
+        layernorm_blocks=getattr(args, "layernorm_blocks", None),
+        normalization_type=getattr(args, "normalization_type", "layernorm"),
         final_score_norm=args.final_score_norm,
         dwconv_mode=args.dwconv_mode,
         downsample_mode=args.downsample_mode,
@@ -563,6 +646,7 @@ def make_model(args):
         init_delay=args.init_delay,
         stage_delays=delays,
     )
+    configure_ttfs_surrogate(model, getattr(args, "ttfs_surrogate_slope", 0.0))
     return model
 
 
@@ -632,7 +716,7 @@ def lr_at(epoch, args):
 
 
 def architecture_metadata(args):
-    return {
+    metadata = {
         "num_classes": args.num_classes,
         "dims": list(args.dims),
         "depths": list(args.depths),
@@ -668,6 +752,11 @@ def architecture_metadata(args):
             "padding": 1,
         },
     }
+    if getattr(args, "layernorm_blocks", None) is not None:
+        metadata["layernorm_blocks"] = list(args.layernorm_blocks)
+    if getattr(args, "normalization_type", "layernorm") != "layernorm":
+        metadata["normalization_type"] = args.normalization_type
+    return metadata
 
 
 def validate_resume_architecture(checkpoint, args):
@@ -713,6 +802,9 @@ def actual_stage_delays(model):
     values = []
     for stage_index, stage in enumerate(model.stages):
         block_values = [block.effective_delay_means() for block in stage]
+        if not block_values:
+            values.append({"stage": stage_index, "mid": None, "out": None})
+            continue
         values.append(
             {
                 "stage": stage_index,
@@ -1295,6 +1387,48 @@ def initialize_constrained_finetune(model, checkpoint, args):
     }
 
 
+def initialize_without_layernorm(model, checkpoint, args):
+    if args.ttfs_norm_mode != "none" or args.final_score_norm:
+        raise ValueError("LayerNorm removal requires --ttfs_norm_mode none --final_score_norm false")
+    source_architecture = checkpoint.get("architecture") or {}
+    source_args = copy.copy(args)
+    source_args.ttfs_norm_mode = source_architecture.get("ttfs_norm_mode", "none")
+    source_args.final_score_norm = source_architecture.get("final_score_norm", False)
+    validate_resume_architecture(checkpoint, source_args)
+    saved_args = checkpoint.get("args") or {}
+    for field in ("dataset", "t_min", "t_max"):
+        if saved_args.get(field, getattr(args, field)) != getattr(args, field):
+            raise ValueError(f"LayerNorm fine-tune source {field} does not match target")
+    source_split_seed = saved_args.get("split_seed", saved_args.get("seed"))
+    if source_split_seed is not None and source_split_seed != args.split_seed:
+        raise ValueError("LayerNorm fine-tune must preserve the source split_seed")
+    if saved_args.get("val_size", args.val_size) != args.val_size:
+        raise ValueError("LayerNorm fine-tune must preserve the source val_size")
+    source_name, source_state = _checkpoint_state(checkpoint)
+    source_model = make_model(source_args)
+    source_model.load_state_dict(source_state, strict=True)
+    excluded = {
+        f"{name}.{parameter}"
+        for name, module in source_model.named_modules()
+        if isinstance(module, nn.LayerNorm)
+        for parameter in module.state_dict()
+    }
+    if not excluded:
+        raise ValueError("Source checkpoint contains no LayerNorm parameters to remove")
+    state = {key: value for key, value in source_state.items() if key not in excluded}
+    incompatible = model.load_state_dict(state, strict=True)
+    if any(isinstance(module, nn.LayerNorm) for module in model.modules()):
+        raise RuntimeError("LayerNorm remains in the fine-tune target")
+    return {
+        "initialization_type": "ttfs_remove_layernorm",
+        "source_state": source_name,
+        "transferred_parameter_keys": len(state),
+        "excluded_source_keys": sorted(excluded),
+        "missing_keys": list(incompatible.missing_keys),
+        "unexpected_keys": list(incompatible.unexpected_keys),
+    }
+
+
 def apply_pretrained_lineage(args, checkpoint):
     initialization = checkpoint.get("pretrained_initialization")
     if not isinstance(initialization, dict):
@@ -1305,6 +1439,8 @@ def apply_pretrained_lineage(args, checkpoint):
     if source_checkpoint:
         if initialization.get("initialization_type") == "fully_dense_ann_to_fully_ttfs":
             args.ann_pretrained_checkpoint = str(source_checkpoint)
+        elif initialization.get("initialization_type") == "ttfs_remove_layernorm":
+            args.no_layernorm_finetune_checkpoint = str(source_checkpoint)
         else:
             args.pretrained_checkpoint = str(source_checkpoint)
     return initialization
@@ -1369,7 +1505,7 @@ def delay_gradient_diagnostic(model, args, device):
                 {
                     "stage": stage_index,
                     "D_mid": math.sqrt(squared_mid),
-                    "D_out": math.sqrt(squared_out) if stage[0].D_out is not None else None,
+                    "D_out": math.sqrt(squared_out) if len(stage) and stage[0].D_out is not None else None,
                 }
             )
             for block_index, block in enumerate(stage):
@@ -1480,7 +1616,8 @@ def create_experiment_report(
                 "resumed"
                 if args.resume
                 else "fine_tuning"
-                if (args.pretrained_checkpoint or args.ann_pretrained_checkpoint)
+                if (args.pretrained_checkpoint or args.ann_pretrained_checkpoint
+                    or getattr(args, "no_layernorm_finetune_checkpoint", ""))
                 else "running"
             ),
             "updated_at": local_timestamp(),
@@ -1536,6 +1673,12 @@ def create_experiment_report(
         },
         "training": {
             "epochs": args.epochs,
+            "ttfs_surrogate_slope": getattr(args, "ttfs_surrogate_slope", 0.0),
+            "teacher_checkpoint": getattr(args, "teacher_checkpoint", "") or None,
+            "distillation_alpha": getattr(args, "distillation_alpha", 0.7),
+            "distillation_temperature": getattr(args, "distillation_temperature", 2.0),
+            "feature_distillation_weight": getattr(args, "feature_distillation_weight", 0.0),
+            "feature_distillation_blocks": getattr(args, "feature_distillation_blocks", ""),
             "batch_size": args.batch_size,
             "optimizer": "AdamW",
             "learning_rate": args.lr,
@@ -1597,18 +1740,78 @@ def create_experiment_report(
     }
 
 
+def load_distillation_teacher(args, device):
+    from evaluate_ttfs_cifar10_tta import build_model, selected_state
+
+    path = Path(args.teacher_checkpoint)
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    saved_args = checkpoint.get("args") or {}
+    teacher, architecture = build_model(checkpoint)
+    if int(architecture["num_classes"]) != args.num_classes:
+        raise ValueError("Distillation teacher class count must match the student")
+    if dataset_name(saved_args.get("dataset", args.dataset)) != args.dataset:
+        raise ValueError("Distillation teacher dataset must match the student")
+    for field, default in (("t_min", 0.0), ("t_max", 1.0)):
+        if float(saved_args.get(field, default)) != getattr(args, field):
+            raise ValueError(f"Distillation teacher {field} must match the student")
+    state, source = selected_state(checkpoint, "auto")
+    teacher.load_state_dict(state, strict=True)
+    teacher.to(device).requires_grad_(False).eval()
+    return teacher, {
+        "checkpoint": str(path.resolve()),
+        "weights_source": source,
+        "best_validation_accuracy": checkpoint.get("best_val_accuracy"),
+        "best_epoch": checkpoint.get("best_epoch"),
+        "architecture": architecture,
+        "alpha": args.distillation_alpha,
+        "temperature": args.distillation_temperature,
+        "feature_distillation_weight": getattr(args, "feature_distillation_weight", 0.0),
+        "feature_distillation_blocks": getattr(args, "feature_distillation_blocks", ""),
+        "loss": "(1-alpha)*label_cross_entropy + alpha*T^2*KL(teacher || student)",
+        "teacher_used_for": "training batches only; frozen in eval mode",
+    }
+
+
+def distillation_kl_loss(student_logits, teacher_logits, temperature):
+    # Float32 avoids loss of precision for softened distributions under AMP.
+    student_log_probs = torch.nn.functional.log_softmax(
+        student_logits.float() / temperature, dim=-1
+    )
+    teacher_probs = torch.nn.functional.softmax(
+        teacher_logits.detach().float() / temperature, dim=-1
+    )
+    return torch.nn.functional.kl_div(
+        student_log_probs, teacher_probs, reduction="batchmean"
+    ) * temperature ** 2
+
+
 def run_epoch(
-    model, loader, criterion, device, args, optimizer=None, scaler=None, ema=None
+    model, loader, criterion, device, args, optimizer=None, scaler=None, ema=None,
+    teacher=None,
 ):
     training = optimizer is not None
     delay_regularization_weight = float(
         getattr(args, "delay_regularization_weight", 0.0)
     )
     model.train(training)
+    if teacher is not None:
+        teacher.eval()
+    distilling = training and teacher is not None
+    distillation_alpha = args.distillation_alpha if distilling else 0.0
+    feature_weight = getattr(args, "feature_distillation_weight", 0.0) if distilling else 0.0
+    feature_blocks = tuple(
+        name.strip() for name in getattr(args, "feature_distillation_blocks", "").split(",")
+        if name.strip()
+    )
     total = 0
     weighted_correct = 0.0
     loss_sum = 0.0
     classification_loss_sum = 0.0
+    weighted_classification_loss_sum = 0.0
+    distillation_loss_sum = 0.0
+    weighted_distillation_loss_sum = 0.0
+    feature_loss_sum = 0.0
+    weighted_feature_loss_sum = 0.0
     delay_regularization_sum = 0.0
     weighted_delay_regularization_sum = 0.0
     start_time = time.time()
@@ -1636,6 +1839,22 @@ def run_epoch(
             classification_loss = lam * criterion(output, labels_a) + (1.0 - lam) * criterion(
                 output, labels_b
             )
+            if distilling:
+                # Both networks see the same augmented, mixed, TTFS-encoded images.
+                with torch.no_grad():
+                    teacher_output = teacher(images)
+                distillation_loss = distillation_kl_loss(
+                    output, teacher_output, args.distillation_temperature
+                )
+            else:
+                distillation_loss = classification_loss.new_zeros(())
+            if feature_weight > 0.0:
+                feature_loss = intermediate_feature_loss(model, teacher, feature_blocks)
+            else:
+                feature_loss = classification_loss.new_zeros(())
+            weighted_feature_loss = feature_weight * feature_loss
+            weighted_classification_loss = (1.0 - distillation_alpha) * classification_loss
+            weighted_distillation_loss = distillation_alpha * distillation_loss
             if training:
                 delay_regularization = effective_delay_regularization(model)
                 weighted_delay_regularization = (
@@ -1644,7 +1863,7 @@ def run_epoch(
             else:
                 delay_regularization = classification_loss.new_zeros(())
                 weighted_delay_regularization = classification_loss.new_zeros(())
-            loss = classification_loss + weighted_delay_regularization
+            loss = weighted_classification_loss + weighted_distillation_loss + weighted_feature_loss + weighted_delay_regularization
 
         if not torch.isfinite(loss):
             raise FloatingPointError("non-finite loss")
@@ -1663,6 +1882,8 @@ def run_epoch(
                 optimizer.step()
             if ema is not None:
                 ema.update(model)
+            if feature_weight > 0.0:
+                clear_feature_capture(model, feature_blocks)
 
         batch_size = labels.size(0)
         predictions = output.argmax(dim=1)
@@ -1676,15 +1897,25 @@ def run_epoch(
                     classification_loss.detach(),
                     delay_regularization.detach(),
                     weighted_delay_regularization.detach(),
+                    weighted_classification_loss.detach(),
+                    distillation_loss.detach(),
+                    weighted_distillation_loss.detach(),
+                    feature_loss.detach(),
+                    weighted_feature_loss.detach(),
                 )
             ).float().cpu().tolist()
         else:
             loss_value = float(loss.detach().item())
-            metric_values = (loss_value, loss_value, 0.0, 0.0)
+            metric_values = (loss_value, loss_value, 0.0, 0.0, loss_value, 0.0, 0.0, 0.0, 0.0)
         loss_sum += metric_values[0] * batch_size
         classification_loss_sum += metric_values[1] * batch_size
         delay_regularization_sum += metric_values[2] * batch_size
         weighted_delay_regularization_sum += metric_values[3] * batch_size
+        weighted_classification_loss_sum += metric_values[4] * batch_size
+        distillation_loss_sum += metric_values[5] * batch_size
+        weighted_distillation_loss_sum += metric_values[6] * batch_size
+        feature_loss_sum += metric_values[7] * batch_size
+        weighted_feature_loss_sum += metric_values[8] * batch_size
         if iteration % args.print_freq == 0:
             print(
                 json.dumps(
@@ -1693,6 +1924,8 @@ def run_epoch(
                         "iteration": iteration,
                         "loss": loss_sum / total,
                         "classification_loss": classification_loss_sum / total,
+                        "distillation_loss": distillation_loss_sum / total,
+                        "feature_loss": feature_loss_sum / total,
                         "delay_regularization": delay_regularization_sum / total,
                         "weighted_delay_regularization": (
                             weighted_delay_regularization_sum / total
@@ -1707,6 +1940,11 @@ def run_epoch(
     return {
         "loss": loss_sum / max(total, 1),
         "classification_loss": classification_loss_sum / max(total, 1),
+        "weighted_classification_loss": weighted_classification_loss_sum / max(total, 1),
+        "distillation_loss": distillation_loss_sum / max(total, 1),
+        "weighted_distillation_loss": weighted_distillation_loss_sum / max(total, 1),
+        "feature_loss": feature_loss_sum / max(total, 1),
+        "weighted_feature_loss": weighted_feature_loss_sum / max(total, 1),
         "delay_regularization": delay_regularization_sum / max(total, 1),
         "weighted_delay_regularization": (
             weighted_delay_regularization_sum / max(total, 1)
@@ -1746,6 +1984,8 @@ def save_checkpoint(
             "epochs_without_improvement": epochs_without_improvement,
             "architecture": architecture_metadata(args),
             "args": vars(args),
+            "distillation": getattr(args, "distillation_teacher_metadata", None),
+            "layernorm_initialization": getattr(args, "layernorm_initialization", None),
             "pretrained_initialization": getattr(
                 args, "pretrained_initialization", None
             ),
@@ -1773,6 +2013,14 @@ def main():
     model = make_model(args).to(device)
     pretrained_initialization = None
     constrained_finetune_initialization = None
+    if args.no_layernorm_finetune_checkpoint:
+        source_path = Path(args.no_layernorm_finetune_checkpoint)
+        checkpoint = torch.load(source_path, map_location="cpu", weights_only=True)
+        pretrained_initialization = initialize_without_layernorm(model, checkpoint, args)
+        pretrained_initialization["source_checkpoint"] = str(source_path.resolve())
+        args.pretrained_initialization = pretrained_initialization
+        print("Initialized model without LayerNorm:", pretrained_initialization, flush=True)
+        del checkpoint
     if args.pretrained_checkpoint:
         pretrained_path = Path(args.pretrained_checkpoint)
         if not pretrained_path.is_file():
@@ -1925,6 +2173,10 @@ def main():
         f"parameters={parameter_count:,}"
     )
     print(f"TTFS normalization mode: {args.ttfs_norm_mode}")
+    print(f"LayerNorm block overrides: {getattr(args, 'layernorm_blocks', None)}")
+    print(f"Actual LayerNorm modules: {sum(isinstance(m, nn.LayerNorm) for m in model.modules())}")
+    print(f"Training-only TTFS surrogate slope: {args.ttfs_surrogate_slope}")
+    print(f"Trainable parameters: {sum(p.numel() for p in model.parameters() if p.requires_grad):,}")
     print(f"Depthwise convolution mode: {args.dwconv_mode}")
     print(f"Downsampling convolution mode: {args.downsample_mode}")
     print(
@@ -1947,13 +2199,6 @@ def main():
             "random_erasing": args.random_erasing,
         },
     )
-    measured_delays = actual_stage_delays(model)
-    print("Actual stage delays:", measured_delays)
-    smoke_test = delay_gradient_diagnostic(model, args, device)
-    delay_gradient_norms = smoke_test["delay_gradient_norms"]
-    print("Delay gradient norms after test backward:", delay_gradient_norms)
-    print("TTFS normalization smoke test:", smoke_test)
-
     criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
     optimizer = build_optimizer(model, args)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
@@ -1993,6 +2238,8 @@ def main():
 
     if args.resume:
         checkpoint = torch.load(args.resume, map_location="cpu", weights_only=False)
+        if checkpoint.get("layernorm_initialization") is not None:
+            args.layernorm_initialization = checkpoint["layernorm_initialization"]
         restored_initialization = apply_pretrained_lineage(args, checkpoint)
         if restored_initialization is not None:
             pretrained_initialization = restored_initialization
@@ -2002,15 +2249,9 @@ def main():
         validate_resume_architecture(checkpoint, args)
         validate_resume_training_configuration(checkpoint, args)
         model.load_state_dict(checkpoint["model"], strict=True)
-        optimizer.load_state_dict(checkpoint["optimizer"])
-        if "scheduler" in checkpoint:
-            scheduler.load_state_dict(checkpoint["scheduler"])
-        else:
-            # Legacy cosine checkpoints have no plateau-scheduler state. Start
-            # the requested LR schedule from the selected best model.
-            for group in optimizer.param_groups:
-                group["lr"] = args.lr
-            scheduler.best = checkpoint.get("best_val_accuracy", -float("inf"))
+        reset_schedule = restore_optimizer_and_scheduler(
+            optimizer, scheduler, checkpoint, args
+        )
         scaler.load_state_dict(checkpoint["scaler"])
         if ema is not None:
             if checkpoint.get("ema") is not None:
@@ -2024,14 +2265,46 @@ def main():
         epochs_without_improvement = checkpoint.get(
             "epochs_without_improvement", 0
         )
+        if reset_schedule:
+            epochs_without_improvement = 0
+            print(
+                "Restarted learning-rate schedule; optimizer moments retained. "
+                f"Learning rates: {[group['lr'] for group in optimizer.param_groups]}"
+            )
         print(
             f"Resumed from epoch {checkpoint['epoch']} with "
             f"best validation accuracy {best_validation_accuracy:.2f}% and "
             f"{epochs_without_improvement} epochs without improvement"
         )
 
+    measured_delays = actual_stage_delays(model)
+    print("Actual stage delays:", measured_delays)
+    smoke_test = delay_gradient_diagnostic(model, args, device)
+    delay_gradient_norms = smoke_test["delay_gradient_norms"]
+    print("Delay gradient norms after test backward:", delay_gradient_norms)
+    print("TTFS normalization smoke test:", smoke_test)
+    teacher = None
+    teacher_configuration = None
+    if args.teacher_checkpoint:
+        teacher, teacher_configuration = load_distillation_teacher(args, device)
+        args.distillation_teacher_metadata = teacher_configuration
+        print("Frozen distillation teacher:", teacher_configuration, flush=True)
+    feature_blocks = tuple(
+        name.strip() for name in args.feature_distillation_blocks.split(",") if name.strip()
+    )
+    if args.feature_distillation_weight > 0.0:
+        configure_feature_capture(model, feature_blocks)
+    activity_loader = None
+    if args.monitor_branch_activity:
+        # Validation's underlying training dataset has deterministic eval transforms.
+        diagnostic_dataset = Subset(
+            validation_loader.dataset.dataset, train_loader.dataset.indices[:64]
+        )
+        activity_loader = DataLoader(diagnostic_dataset, batch_size=32, num_workers=0)
+
     config = {
         **vars(args),
+        "distillation": teacher_configuration,
         "dataset_configuration": {
             "name": args.dataset_display_name,
             "canonical_name": args.dataset,
@@ -2123,7 +2396,8 @@ def main():
         }
 
         train_metrics = run_epoch(
-            model, train_loader, criterion, device, args, optimizer, scaler, ema
+            model, train_loader, criterion, device, args, optimizer, scaler, ema,
+            teacher=teacher,
         )
         with torch.inference_mode():
             validation_metrics = run_epoch(
@@ -2133,6 +2407,9 @@ def main():
                 device,
                 args,
             )
+        activity = None
+        if activity_loader is not None:
+            activity = branch_activity(model, activity_loader, device, args.t_min, args.t_max)
 
         checkpoint_improved = (
             validation_metrics["accuracy"] > best_validation_accuracy
@@ -2162,6 +2439,7 @@ def main():
             "next_learning_rate": next_learning_rate,
             "learning_rates": learning_rates,
             "next_learning_rates": next_learning_rates,
+            "branch_activity": activity,
             **{f"train_{key}": value for key, value in train_metrics.items()},
             **{
                 f"val_{key}": value

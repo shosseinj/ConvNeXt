@@ -1,0 +1,46 @@
+{
+  "source_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/five_layernorms/seed_42/best_checkpoint.pth",
+  "source_validation": {
+    "accuracy": 92.34,
+    "correct": 4617,
+    "samples": 5000
+  },
+  "calibrated_validation": {
+    "accuracy": 77.14,
+    "correct": 3857,
+    "samples": 5000
+  },
+  "training_only_calibration_images": 1024,
+  "modules": {
+    "stages.1.0.norm": {
+      "mse_before_optimization": 0.13354161381721497,
+      "mse_after": 0.13364365696907043,
+      "alpha": 0.5000680685043335,
+      "tokens": 16384
+    },
+    "stages.1.1.norm": {
+      "mse_before_optimization": 0.09919357299804688,
+      "mse_after": 0.09920462220907211,
+      "alpha": 0.5000326037406921,
+      "tokens": 16384
+    },
+    "stages.2.1.norm": {
+      "mse_before_optimization": 0.013425340875983238,
+      "mse_after": 0.01346351858228445,
+      "alpha": 0.5001550912857056,
+      "tokens": 16384
+    },
+    "stages.2.4.norm": {
+      "mse_before_optimization": 0.007049683015793562,
+      "mse_after": 0.007054646499454975,
+      "alpha": 0.499681681394577,
+      "tokens": 16384
+    },
+    "stages.3.1.norm": {
+      "mse_before_optimization": 0.016906363889575005,
+      "mse_after": 0.016881611198186874,
+      "alpha": 0.49471545219421387,
+      "tokens": 16384
+    }
+  }
+}

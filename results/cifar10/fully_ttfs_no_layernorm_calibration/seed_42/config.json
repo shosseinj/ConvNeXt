@@ -1,0 +1,81 @@
+{
+  "student_checkpoint": "./results/cifar10/fully_ttfs_no_layernorm_distilled/seed_42/best_checkpoint.pth",
+  "teacher_checkpoint": "./best_checkpoint.pth",
+  "data_path": "./dataset",
+  "output_dir": "./results/cifar10/fully_ttfs_no_layernorm_calibration/seed_42",
+  "steps": 500,
+  "batch_size": 32,
+  "eval_every": 100,
+  "lr": 0.0001,
+  "num_workers": 4,
+  "selected_blocks": [
+    "stages.2.0",
+    "stages.2.1",
+    "stages.2.2",
+    "stages.2.4"
+  ],
+  "teacher_weights": "model",
+  "source_epoch": 279,
+  "training_samples": 45000,
+  "validation_samples": 5000,
+  "test_used": false,
+  "baseline_validation": {
+    "accuracy": 85.92,
+    "correct": 4296,
+    "samples": 5000
+  },
+  "baseline_activity": {
+    "samples": 64,
+    "blocks": {
+      "stages.0.0": {
+        "branch_wins_fraction": 0.0009584426879882812,
+        "silent_fraction": 0.5625
+      },
+      "stages.0.1": {
+        "branch_wins_fraction": 0.0003598531087239583,
+        "silent_fraction": 0.4895833333333333
+      },
+      "stages.1.0": {
+        "branch_wins_fraction": 0.030124982198079426,
+        "silent_fraction": 0.871863047281901
+      },
+      "stages.1.1": {
+        "branch_wins_fraction": 0.01911131540934245,
+        "silent_fraction": 0.793738047281901
+      },
+      "stages.2.0": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.1": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.2": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.3": {
+        "branch_wins_fraction": 0.0038630167643229165,
+        "silent_fraction": 0.9936815897623698
+      },
+      "stages.2.4": {
+        "branch_wins_fraction": 3.4332275390625e-05,
+        "silent_fraction": 0.9998639424641927
+      },
+      "stages.2.5": {
+        "branch_wins_fraction": 0.018430709838867188,
+        "silent_fraction": 0.9754676818847656
+      },
+      "stages.3.0": {
+        "branch_wins_fraction": 0.00010426839192708333,
+        "silent_fraction": 0.9998524983723959
+      },
+      "stages.3.1": {
+        "branch_wins_fraction": 0.0902252197265625,
+        "silent_fraction": 0.89599609375
+      }
+    }
+  },
+  "criterion_to_continue": "validation gain >=0.2 points and at least one branch wins min on >=0.01% of diagnostic elements"
+}

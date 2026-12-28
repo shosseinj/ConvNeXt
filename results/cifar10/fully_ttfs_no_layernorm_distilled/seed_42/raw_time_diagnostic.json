@@ -1,0 +1,47 @@
+{
+  "checkpoint_epoch": 283,
+  "cutoff": 1.0,
+  "samples": 32,
+  "branches": [
+    {
+      "block": "stages.2.0",
+      "raw_time_p01_p50_p99": [
+        1.664750337600708,
+        6.205170631408691,
+        14.13570499420166
+      ],
+      "fraction_at_or_above_cutoff": 0.9999873042106628,
+      "mean_effective_output_delay": 0.1289123296737671
+    },
+    {
+      "block": "stages.2.1",
+      "raw_time_p01_p50_p99": [
+        1.478453516960144,
+        6.0703840255737305,
+        16.634632110595703
+      ],
+      "fraction_at_or_above_cutoff": 1.0,
+      "mean_effective_output_delay": 0.12912975251674652
+    },
+    {
+      "block": "stages.2.2",
+      "raw_time_p01_p50_p99": [
+        1.2504525184631348,
+        5.966007232666016,
+        16.440027236938477
+      ],
+      "fraction_at_or_above_cutoff": 0.9999974966049194,
+      "mean_effective_output_delay": 0.12919935584068298
+    },
+    {
+      "block": "stages.2.4",
+      "raw_time_p01_p50_p99": [
+        1.257520079612732,
+        5.312073707580566,
+        14.342144966125488
+      ],
+      "fraction_at_or_above_cutoff": 0.9999440908432007,
+      "mean_effective_output_delay": 0.12914159893989563
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "path": "results/cifar10/variant_d_alternatives/seed_42/pilot_4_2.pth",
+  "selection": "highest validation accuracy among four pilots",
+  "validation": {
+    "accuracy": 93.02,
+    "correct": 4651,
+    "samples": 5000
+  },
+  "test": {
+    "accuracy": 92.45,
+    "correct": 9245,
+    "samples": 10000
+  },
+  "tta": false,
+  "amp": true,
+  "pilot": {
+    "parent": "results/cifar10/fpga_block_recovery/seed_42/best_checkpoint.pth",
+    "batch_size": 256,
+    "split_seed": 42,
+    "val_size": 5000,
+    "teacher": "parent",
+    "frozen_through": "stages.2.1",
+    "augmentation": "none",
+    "lr": 6e-05,
+    "depths": [
+      0,
+      2,
+      4,
+      2
+    ],
+    "parameters": 18326803,
+    "macs": 736034304,
+    "keep2": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "keep3": [
+      0,
+      1
+    ],
+    "epoch": 1,
+    "val_accuracy": 93.02,
+    "seconds": 17.82
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "baseline": {
+    "validation": {
+      "accuracy": 93.8,
+      "correct": 4690,
+      "samples": 5000
+    },
+    "test": {
+      "accuracy": 93.13,
+      "correct": 9313,
+      "samples": 10000
+    },
+    "cost": {
+      "blocks": 12,
+      "stage_depths": [
+        2,
+        2,
+        6,
+        2
+      ],
+      "dyt_count": 13,
+      "layernorm_count": 0,
+      "parameters": 20856599,
+      "dense_macs_per_image": 1040236032,
+      "dyt_elements_per_image": 467712,
+      "parameter_storage_mib": {
+        "32": 79.56161117553711,
+        "16": 39.780805587768555,
+        "8": 19.890402793884277
+      },
+      "storage_note": "16/8-bit sizes are estimates only; quantization accuracy has not been verified.",
+      "cost_note": "Dense MAC proxy; excludes DyT, comparisons, additions, data movement, and FPGA scheduling.",
+      "per_block": [
+        {
+          "name": "stages.0.0",
+          "dense_macs": 76382208,
+          "parameters": 76033,
+          "dyt_elements": 98304
+        },
+        {
+          "name": "stages.0.1",
+          "dense_macs": 76382208,
+          "parameters": 76033,
+          "dyt_elements": 98304
+        },
+        {
+          "name": "stages.1.0",
+          "dense_macs": 75939840,
+          "parameters": 299521,
+          "dyt_elements": 49152
+        },
+        {
+          "name": "stages.1.1",
+          "dense_macs": 75939840,
+          "parameters": 299521,
+          "dyt_elements": 49152
+        },
+        {
+          "name": "stages.2.0",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.1",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.2",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.3",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.4",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.5",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.3.0",
+          "dense_macs": 75608064,
+          "parameters": 4737025,
+          "dyt_elements": 12288
+        },
+        {
+          "name": "stages.3.1",
+          "dense_macs": 75608064,
+          "parameters": 4737025,
+          "dyt_elements": 12288
+        }
+      ]
+    }
+  },
+  "approved_model": {
+    "checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/fpga_compression/seed_42/accuracy_preserved_checkpoint.pth",
+    "validation": {
+      "accuracy": 93.8,
+      "correct": 4690,
+      "samples": 5000
+    },
+    "test": {
+      "accuracy": 93.13,
+      "correct": 9313,
+      "samples": 10000
+    },
+    "cost": {
+      "blocks": 11,
+      "stage_depths": [
+        1,
+        2,
+        6,
+        2
+      ],
+      "dyt_count": 12,
+      "layernorm_count": 0,
+      "parameters": 20780566,
+      "dense_macs_per_image": 963853824,
+      "dyt_elements_per_image": 369408,
+      "parameter_storage_mib": {
+        "32": 79.27156829833984,
+        "16": 39.63578414916992,
+        "8": 19.81789207458496
+      },
+      "storage_note": "16/8-bit sizes are estimates only; quantization accuracy has not been verified.",
+      "cost_note": "Dense MAC proxy; excludes DyT, comparisons, additions, data movement, and FPGA scheduling.",
+      "per_block": [
+        {
+          "name": "stages.0.0",
+          "dense_macs": 76382208,
+          "parameters": 76033,
+          "dyt_elements": 98304
+        },
+        {
+          "name": "stages.1.0",
+          "dense_macs": 75939840,
+          "parameters": 299521,
+          "dyt_elements": 49152
+        },
+        {
+          "name": "stages.1.1",
+          "dense_macs": 75939840,
+          "parameters": 299521,
+          "dyt_elements": 49152
+        },
+        {
+          "name": "stages.2.0",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.1",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.2",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.3",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.4",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.2.5",
+          "dense_macs": 75718656,
+          "parameters": 1188865,
+          "dyt_elements": 24576
+        },
+        {
+          "name": "stages.3.0",
+          "dense_macs": 75608064,
+          "parameters": 4737025,
+          "dyt_elements": 12288
+        },
+        {
+          "name": "stages.3.1",
+          "dense_macs": 75608064,
+          "parameters": 4737025,
+          "dyt_elements": 12288
+        }
+      ]
+    },
+    "prediction_disagreements_with_original": 0
+  },
+  "no_observed_accuracy_loss": true,
+  "tta": false,
+  "inference": {
+    "amp": true,
+    "batch_size": 16,
+    "cudnn_benchmark": false
+  },
+  "fpga_synthesis_completed": false,
+  "quantization_verified": false,
+  "recovery_experiment": "results/cifar10/fpga_block_recovery/seed_42",
+  "recovery_validation_target": 93.8,
+  "recovery_test_target": 93.13,
+  "dense_macs_per_image_reduction_percent": 7.342776605530998,
+  "parameters_reduction_percent": 0.36455128662156167,
+  "dyt_elements_per_image_reduction_percent": 21.018062397372738
+}

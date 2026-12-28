@@ -1,0 +1,29 @@
+{
+  "dims": [
+    96,
+    192,
+    384,
+    192
+  ],
+  "depths": [
+    0,
+    2,
+    1,
+    2
+  ],
+  "parent": "results/cifar10/fpga_block_recovery/seed_42/best_checkpoint.pth",
+  "parameters": 3886480,
+  "macs": 335298432,
+  "frozen_through": "stages.2.0",
+  "seed": 42,
+  "epochs": 20,
+  "batch_size": 512,
+  "lr": 0.001,
+  "views": [
+    0,
+    1
+  ],
+  "teacher": "parent",
+  "temperature": 2.0,
+  "distillation_alpha": 0.7
+}

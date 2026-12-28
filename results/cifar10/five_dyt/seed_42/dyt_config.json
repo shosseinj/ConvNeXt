@@ -1,0 +1,13 @@
+{
+  "checkpoint": "./results/cifar10/five_layernorms/seed_42/best_checkpoint.pth",
+  "teacher_checkpoint": "./best_checkpoint.pth",
+  "data_path": "./dataset/_canonical",
+  "output_dir": "./results/cifar10/five_dyt/seed_42",
+  "epochs": 150,
+  "patience": 30,
+  "lr": 0.0001,
+  "batch_size": 128,
+  "num_workers": 4,
+  "calibration_images": 1024,
+  "calibration_steps": 300
+}

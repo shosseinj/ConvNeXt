@@ -1,0 +1,9 @@
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+{'weights': 8, 'activations': 8, 'kernel_elements': 3879904, 'validation': {'correct': 4614, 'samples': 5000, 'accuracy': 92.28, 'loss': 0.3006611764431}}
+{'weights': 8, 'activations': 16, 'kernel_elements': 3879904, 'validation': {'correct': 4617, 'samples': 5000, 'accuracy': 92.34, 'loss': 0.3013142943382263}}
+{'weights': 16, 'activations': 16, 'kernel_elements': 3879904, 'validation': {'correct': 4623, 'samples': 5000, 'accuracy': 92.46, 'loss': 0.3010460138320923}}
+FP32 without TF32 {'correct': 9222, 'samples': 10000, 'accuracy': 92.22, 'loss': 0.3078150749206543}
+{'weights': 8, 'activations': 8, 'kernel_elements': 3879904, 'validation': {'correct': 4614, 'samples': 5000, 'accuracy': 92.28, 'loss': 0.3006611764431}, 'test': {'correct': 9201, 'samples': 10000, 'accuracy': 92.01, 'loss': 0.30762338638305664}}
+{'weights': 8, 'activations': 16, 'kernel_elements': 3879904, 'validation': {'correct': 4617, 'samples': 5000, 'accuracy': 92.34, 'loss': 0.3013142943382263}, 'test': {'correct': 9215, 'samples': 10000, 'accuracy': 92.15, 'loss': 0.3079277276992798}}
+{'weights': 16, 'activations': 16, 'kernel_elements': 3879904, 'validation': {'correct': 4623, 'samples': 5000, 'accuracy': 92.46, 'loss': 0.3010460138320923}, 'test': {'correct': 9222, 'samples': 10000, 'accuracy': 92.22, 'loss': 0.30786746740341187}}

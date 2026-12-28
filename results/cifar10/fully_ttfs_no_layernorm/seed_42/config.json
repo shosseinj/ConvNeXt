@@ -1,0 +1,322 @@
+{
+  "data_path": "./dataset",
+  "output_dir": "results/cifar10/fully_ttfs_no_layernorm/seed_42",
+  "resume": "",
+  "pretrained_checkpoint": "",
+  "ann_pretrained_checkpoint": "",
+  "constrained_finetune_checkpoint": "",
+  "no_layernorm_finetune_checkpoint": "./best_checkpoint.pth",
+  "experiment_name": "cifar10_fully_ttfs_no_layernorm_seed42",
+  "experiment_notes": "",
+  "dataset": "cifar10",
+  "residual_operator": "min",
+  "allow_pretrained_residual_operator_change": false,
+  "pw1_mode": "continuous TTFS",
+  "pw2_mode": "ttfs",
+  "ttfs_norm_mode": "none",
+  "final_score_norm": false,
+  "download": false,
+  "epochs": 100,
+  "batch_size": 128,
+  "num_workers": 4,
+  "seed": 42,
+  "split_seed": 42,
+  "lr": 0.0001,
+  "conv_delay_lr": null,
+  "delay_regularization_weight": 0.0,
+  "min_lr": 1e-06,
+  "warmup_epochs": 5,
+  "lr_scheduler_patience": 3,
+  "lr_scheduler_factor": 0.85,
+  "early_stopping_min_delta": 0.02,
+  "ema": false,
+  "ema_decay": 0.9998,
+  "weight_decay": 0.05,
+  "label_smoothing": 0.1,
+  "head_dropout": 0.1,
+  "spike_dropout": 0.0,
+  "mixup_alpha": 0.2,
+  "cutmix_alpha": 1.0,
+  "randaugment": true,
+  "randaugment_num_ops": 2,
+  "randaugment_magnitude": 9,
+  "random_erasing": 0.1,
+  "early_stopping_patience": 30,
+  "dims": [
+    96,
+    192,
+    384,
+    768
+  ],
+  "depths": [
+    2,
+    2,
+    6,
+    2
+  ],
+  "dw_kernel_size": 3,
+  "dwconv_mode": "ttfs",
+  "downsample_mode": "ttfs",
+  "grad_clip": 5.0,
+  "drop_path": 0.0,
+  "t_min": 0.0,
+  "t_max": 1.0,
+  "force_positive_weights": false,
+  "force_positive_pointwise_weights": false,
+  "pointwise_weight_parameterization": "signed",
+  "init_delay": 0.0,
+  "stage_delays": "0.05,0.02,0.01,0.01",
+  "amp": true,
+  "device": "cuda",
+  "val_size": 5000,
+  "print_freq": 50,
+  "dataset_display_name": "CIFAR-10",
+  "num_classes": 10,
+  "input_resolution": [
+    32,
+    32
+  ],
+  "crop_padding": 4,
+  "pretrained_initialization": {
+    "initialization_type": "ttfs_remove_layernorm",
+    "source_state": "model",
+    "transferred_parameter_keys": 133,
+    "excluded_source_keys": [
+      "final_norm.bias",
+      "final_norm.weight",
+      "stages.0.0.norm.bias",
+      "stages.0.0.norm.weight",
+      "stages.0.1.norm.bias",
+      "stages.0.1.norm.weight",
+      "stages.1.0.norm.bias",
+      "stages.1.0.norm.weight",
+      "stages.1.1.norm.bias",
+      "stages.1.1.norm.weight",
+      "stages.2.0.norm.bias",
+      "stages.2.0.norm.weight",
+      "stages.2.1.norm.bias",
+      "stages.2.1.norm.weight",
+      "stages.2.2.norm.bias",
+      "stages.2.2.norm.weight",
+      "stages.2.3.norm.bias",
+      "stages.2.3.norm.weight",
+      "stages.2.4.norm.bias",
+      "stages.2.4.norm.weight",
+      "stages.2.5.norm.bias",
+      "stages.2.5.norm.weight",
+      "stages.3.0.norm.bias",
+      "stages.3.0.norm.weight",
+      "stages.3.1.norm.bias",
+      "stages.3.1.norm.weight"
+    ],
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "source_checkpoint": "/home/sharif/Music/ConvNeXt/best_checkpoint.pth"
+  },
+  "dataset_configuration": {
+    "name": "CIFAR-10",
+    "canonical_name": "cifar10",
+    "number_of_classes": 10,
+    "input_resolution": [
+      32,
+      32
+    ]
+  },
+  "stem": {
+    "in_channels": 3,
+    "kernel_size": 3,
+    "stride": 1,
+    "padding": 1,
+    "out_channels": 96
+  },
+  "spatial_schedule": [
+    32,
+    32,
+    16,
+    8,
+    4
+  ],
+  "depthwise_kernel_size": 3,
+  "depthwise_mode": "ttfs",
+  "downsampling": {
+    "kernel_size": 3,
+    "stride": 2,
+    "padding": 1,
+    "mode": "ttfs"
+  },
+  "actual_stage_delays": [
+    {
+      "stage": 0,
+      "mid": 0.17300374805927277,
+      "out": 0.17294231802225113
+    },
+    {
+      "stage": 1,
+      "mid": 0.11550423875451088,
+      "out": 0.11504918709397316
+    },
+    {
+      "stage": 2,
+      "mid": 0.0842793732881546,
+      "out": 0.08319105456272761
+    },
+    {
+      "stage": 3,
+      "mid": 0.08279047906398773,
+      "out": 0.08271794766187668
+    }
+  ],
+  "delay_parameterization": "max_delay * sigmoid(raw_delay)",
+  "delay_regularization_definition": "mean effective bounded D_mid/D_out delay",
+  "delay_gradient_norms_test_backward": [
+    {
+      "stage": 0,
+      "D_mid": 0.0,
+      "D_out": 0.0
+    },
+    {
+      "stage": 1,
+      "D_mid": 0.4003292339059905,
+      "D_out": 0.6245567597826209
+    },
+    {
+      "stage": 2,
+      "D_mid": 0.7090821054319619,
+      "D_out": 0.6312821952475107
+    },
+    {
+      "stage": 3,
+      "D_mid": 0.558882126196896,
+      "D_out": 0.10489732865622332
+    }
+  ],
+  "ttfs_normalization_mode": "none",
+  "ttfs_normalization_smoke_test": {
+    "logits_shape": [
+      2,
+      10
+    ],
+    "logits_finite": true,
+    "delay_gradient_norms": [
+      {
+        "stage": 0,
+        "D_mid": 0.0,
+        "D_out": 0.0
+      },
+      {
+        "stage": 1,
+        "D_mid": 0.4003292339059905,
+        "D_out": 0.6245567597826209
+      },
+      {
+        "stage": 2,
+        "D_mid": 0.7090821054319619,
+        "D_out": 0.6312821952475107
+      },
+      {
+        "stage": 3,
+        "D_mid": 0.558882126196896,
+        "D_out": 0.10489732865622332
+      }
+    ],
+    "layernorm_gradient_norms": [],
+    "final_layernorm_gradient_norms": [],
+    "convolution_delay_gradient_norms": [
+      {
+        "module": "downsample_layers.1.0",
+        "gradient_norm": 0.2773773670196533,
+        "effective_delay": 0.027777528390288353,
+        "groups": 1
+      },
+      {
+        "module": "downsample_layers.2.0",
+        "gradient_norm": 0.10845377296209335,
+        "effective_delay": 0.014560806564986706,
+        "groups": 1
+      },
+      {
+        "module": "downsample_layers.3.0",
+        "gradient_norm": 0.04346995800733566,
+        "effective_delay": 0.01451388280838728,
+        "groups": 1
+      },
+      {
+        "module": "stages.0.0.dwconv",
+        "gradient_norm": 0.0,
+        "effective_delay": 0.06252287328243256,
+        "groups": 96
+      },
+      {
+        "module": "stages.0.1.dwconv",
+        "gradient_norm": 0.0,
+        "effective_delay": 0.06252001225948334,
+        "groups": 96
+      },
+      {
+        "module": "stages.1.0.dwconv",
+        "gradient_norm": 0.07695475220680237,
+        "effective_delay": 0.02733924239873886,
+        "groups": 192
+      },
+      {
+        "module": "stages.1.1.dwconv",
+        "gradient_norm": 0.04560504108667374,
+        "effective_delay": 0.02733967825770378,
+        "groups": 192
+      },
+      {
+        "module": "stages.2.0.dwconv",
+        "gradient_norm": 0.076121985912323,
+        "effective_delay": 0.014677024446427822,
+        "groups": 384
+      },
+      {
+        "module": "stages.2.1.dwconv",
+        "gradient_norm": 0.12131938338279724,
+        "effective_delay": 0.014716943725943565,
+        "groups": 384
+      },
+      {
+        "module": "stages.2.2.dwconv",
+        "gradient_norm": 0.08083081990480423,
+        "effective_delay": 0.014668039977550507,
+        "groups": 384
+      },
+      {
+        "module": "stages.2.3.dwconv",
+        "gradient_norm": 0.1095518171787262,
+        "effective_delay": 0.014686639420688152,
+        "groups": 384
+      },
+      {
+        "module": "stages.2.4.dwconv",
+        "gradient_norm": 0.06179956719279289,
+        "effective_delay": 0.014721233397722244,
+        "groups": 384
+      },
+      {
+        "module": "stages.2.5.dwconv",
+        "gradient_norm": 0.09439544379711151,
+        "effective_delay": 0.014726577326655388,
+        "groups": 384
+      },
+      {
+        "module": "stages.3.0.dwconv",
+        "gradient_norm": 0.02304196171462536,
+        "effective_delay": 0.014797665178775787,
+        "groups": 768
+      },
+      {
+        "module": "stages.3.1.dwconv",
+        "gradient_norm": 0.48120754957199097,
+        "effective_delay": 0.014751655980944633,
+        "groups": 768
+      }
+    ]
+  },
+  "parameter_count": 20846218,
+  "temporal_formulation": "continuous analytic TTFS",
+  "simulation_steps": null,
+  "mixup_order": "raw images in [0,1], then TTFS encode",
+  "constrained_finetune_initialization": null
+}

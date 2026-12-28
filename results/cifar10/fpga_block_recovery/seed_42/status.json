@@ -1,0 +1,34 @@
+{
+  "event": "complete",
+  "seconds_this_session": 1572.1586754322052,
+  "layernorm_count": 0,
+  "dyt_count": 10,
+  "best_validation_accuracy": 93.8,
+  "stop_reason": "validation_early_stopping",
+  "active_dyt_modules": [
+    "stages.1.0.norm",
+    "stages.1.1.norm",
+    "stages.2.0.norm",
+    "stages.2.1.norm",
+    "stages.2.2.norm",
+    "stages.2.3.norm",
+    "stages.2.4.norm",
+    "stages.3.0.norm",
+    "stages.3.1.norm",
+    "final_norm"
+  ],
+  "validation": {
+    "accuracy": 93.8,
+    "correct": 4690,
+    "samples": 5000
+  },
+  "test": {
+    "accuracy": 92.93,
+    "correct": 9293,
+    "samples": 10000
+  },
+  "best_epoch": 4,
+  "tta": false,
+  "best_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/fpga_block_recovery/seed_42/best_checkpoint.pth",
+  "source_validation_accuracy": 92.58
+}

@@ -1,0 +1,62 @@
+{
+  "fp32": {
+    "correct": 9222,
+    "samples": 10000,
+    "accuracy": 92.22,
+    "loss": 0.3078150749206543
+  },
+  "method": "FP32 simulation, symmetric per-output-channel kernel quantization, per-tensor affine activations. FP32 tanh, delays, biases, accumulators. Ranges from 1024 training images.",
+  "results": {
+    "w8a8": {
+      "weights": 8,
+      "activations": 8,
+      "kernel_elements": 3879904,
+      "validation": {
+        "correct": 4614,
+        "samples": 5000,
+        "accuracy": 92.28,
+        "loss": 0.3006611764431
+      },
+      "test": {
+        "correct": 9201,
+        "samples": 10000,
+        "accuracy": 92.01,
+        "loss": 0.30762338638305664
+      }
+    },
+    "w8a16": {
+      "weights": 8,
+      "activations": 16,
+      "kernel_elements": 3879904,
+      "validation": {
+        "correct": 4617,
+        "samples": 5000,
+        "accuracy": 92.34,
+        "loss": 0.3013142943382263
+      },
+      "test": {
+        "correct": 9215,
+        "samples": 10000,
+        "accuracy": 92.15,
+        "loss": 0.3079277276992798
+      }
+    },
+    "w16a16": {
+      "weights": 16,
+      "activations": 16,
+      "kernel_elements": 3879904,
+      "validation": {
+        "correct": 4623,
+        "samples": 5000,
+        "accuracy": 92.46,
+        "loss": 0.3010460138320923
+      },
+      "test": {
+        "correct": 9222,
+        "samples": 10000,
+        "accuracy": 92.22,
+        "loss": 0.30786746740341187
+      }
+    }
+  }
+}

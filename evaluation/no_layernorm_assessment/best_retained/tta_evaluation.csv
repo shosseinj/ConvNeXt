@@ -1,0 +1,2 @@
+mode,models,views_per_model,forward_passes_per_sample,loss,accuracy,correct,samples,seconds
+none,1,1,1,0.5050913096427917,85.6,8560,10000,5.3777735233306885

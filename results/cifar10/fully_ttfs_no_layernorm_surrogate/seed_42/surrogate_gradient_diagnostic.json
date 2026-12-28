@@ -1,0 +1,17 @@
+{
+  "source_checkpoint": "results/cifar10/fully_ttfs_no_layernorm_refined/seed_42/best_checkpoint.pth",
+  "source_epoch": 230,
+  "source_best_validation_accuracy": 85.52,
+  "surrogate_slope": 0.05,
+  "comparison_split": "training subset only",
+  "comparison_batch_size": 16,
+  "forward_identical": true,
+  "nonzero_pw1_gradient_blocks_before": 4,
+  "nonzero_pw1_gradient_blocks_after": 12,
+  "amp_training_batch_size": 128,
+  "amp_optimizer_step_passed": true,
+  "amp_gradients_finite": true,
+  "amp_nonzero_pw1_gradient_blocks": 12,
+  "layernorm_modules": 0,
+  "note": "Training gradient flow is restored on sampled batches. Accuracy improvement is not yet established."
+}

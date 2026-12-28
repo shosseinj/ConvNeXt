@@ -1,0 +1,35 @@
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+small {'depths': (1, 1, 2, 1), 'dims': (32, 64, 96, 128), 'expansion': (2, 2, 2, 2), 'macs': 25640192, 'largest_tensor': 65536, 'parameters': 351946, 'layers': 20, 'training_parameters': 353930, 'epochs': 32, 'seed': 42, 'split_seed': 42, 'phase': 'Foldable TTFS', 'batch_size': 512, 'lr': 0.004, 'augmentation': 'reflect crop, horizontal flip, 10px cutout except last 3 epochs', 'ema_decay': 0.95, 'distillation_alpha': 0.6, 'temperature': 2.0, 'teacher': 'results/cifar10/strong_ttfs/seed_42/teacher/best.pth', 'inference': 'u = t-1; u0 = -RGB/255; u_out = clamp(conv(u)+offset,-1,0); residual min; head(-mean(u))'}
+small {"epoch": 1, "correct": 478, "accuracy": 9.56, "loss": 2.3451812267303467, "samples": 5000, "seconds": 18.75, "train": 34.41555555555556, "lr": 0.0015863636363636364}
+small {"epoch": 2, "correct": 3208, "accuracy": 64.16, "loss": 1.0467567443847656, "samples": 5000, "seconds": 14.18, "train": 54.3, "lr": 0.0027863636363636367}
+small {"epoch": 3, "correct": 3538, "accuracy": 70.76, "loss": 0.8670574426651001, "samples": 5000, "seconds": 14.2, "train": 61.33777777777778, "lr": 0.003986363636363637}
+small {"epoch": 4, "correct": 3688, "accuracy": 73.76, "loss": 0.7792516350746155, "samples": 5000, "seconds": 14.16, "train": 66.22222222222223, "lr": 0.003988655197508357}
+small {"epoch": 5, "correct": 3870, "accuracy": 77.4, "loss": 0.6942938566207886, "samples": 5000, "seconds": 14.15, "train": 69.89333333333333, "lr": 0.003954231213068773}
+small {"epoch": 6, "correct": 3936, "accuracy": 78.72, "loss": 0.6679329872131348, "samples": 5000, "seconds": 14.21, "train": 72.52888888888889, "lr": 0.0038971301361404205}
+small {"epoch": 7, "correct": 4039, "accuracy": 80.78, "loss": 0.6262989640235901, "samples": 5000, "seconds": 14.19, "train": 73.89333333333333, "lr": 0.0038180214246422723}
+small {"epoch": 8, "correct": 4019, "accuracy": 80.38, "loss": 0.6195126175880432, "samples": 5000, "seconds": 13.97, "train": 75.58444444444444, "lr": 0.0037178325558868603}
+small {"epoch": 9, "correct": 4093, "accuracy": 81.86, "loss": 0.5624215006828308, "samples": 5000, "seconds": 14.25, "train": 76.75555555555556, "lr": 0.0035977381527567834}
+small {"epoch": 10, "correct": 4109, "accuracy": 82.18, "loss": 0.5573440790176392, "samples": 5000, "seconds": 14.2, "train": 77.72222222222223, "lr": 0.003459146212325383}
+small {"epoch": 11, "correct": 4155, "accuracy": 83.1, "loss": 0.5446860194206238, "samples": 5000, "seconds": 14.17, "train": 78.81111111111112, "lr": 0.0033036815983783978}
+small {"epoch": 12, "correct": 4210, "accuracy": 84.2, "loss": 0.5121433734893799, "samples": 5000, "seconds": 14.14, "train": 79.43111111111111, "lr": 0.003133166991371704}
+small {"epoch": 13, "correct": 4238, "accuracy": 84.76, "loss": 0.4942990243434906, "samples": 5000, "seconds": 14.21, "train": 80.29555555555555, "lr": 0.0029496015191694635}
+small {"epoch": 14, "correct": 4198, "accuracy": 83.96, "loss": 0.5167361497879028, "samples": 5000, "seconds": 7.73, "train": 80.95333333333333, "lr": 0.0027551373190977347}
+small {"epoch": 15, "correct": 4250, "accuracy": 85.0, "loss": 0.4875964820384979, "samples": 5000, "seconds": 11.66, "train": 81.70444444444445, "lr": 0.0025520543061020463}
+small {"epoch": 16, "correct": 4244, "accuracy": 84.88, "loss": 0.47976943850517273, "samples": 5000, "seconds": 12.16, "train": 82.36666666666666, "lr": 0.002342733442829202}
+small {"epoch": 17, "correct": 4322, "accuracy": 86.44, "loss": 0.4489082098007202, "samples": 5000, "seconds": 11.94, "train": 83.07555555555555, "lr": 0.002129628825017187}
+small {"epoch": 18, "correct": 4330, "accuracy": 86.6, "loss": 0.4385063052177429, "samples": 5000, "seconds": 11.34, "train": 83.55777777777777, "lr": 0.0019152389094664352}
+small {"epoch": 19, "correct": 4336, "accuracy": 86.72, "loss": 0.4357714354991913, "samples": 5000, "seconds": 12.6, "train": 83.89111111111112, "lr": 0.001702077221918211}
+small {"epoch": 20, "correct": 4373, "accuracy": 87.46, "loss": 0.42848989367485046, "samples": 5000, "seconds": 12.39, "train": 84.52, "lr": 0.001492642888263428}
+small {"epoch": 21, "correct": 4351, "accuracy": 87.02, "loss": 0.4258081912994385, "samples": 5000, "seconds": 12.4, "train": 85.15333333333334, "lr": 0.0012893913345765511}
+small {"epoch": 22, "correct": 4367, "accuracy": 87.34, "loss": 0.4221816062927246, "samples": 5000, "seconds": 12.6, "train": 85.67555555555556, "lr": 0.0010947054994898905}
+small {"epoch": 23, "correct": 4398, "accuracy": 87.96, "loss": 0.418140709400177, "samples": 5000, "seconds": 8.41, "train": 85.88444444444444, "lr": 0.0009108678964168819}
+small {"epoch": 24, "correct": 4396, "accuracy": 87.92, "loss": 0.4097846746444702, "samples": 5000, "seconds": 6.78, "train": 86.36222222222223, "lr": 0.0007400338531692312}
+small {"epoch": 25, "correct": 4399, "accuracy": 87.98, "loss": 0.4054270386695862, "samples": 5000, "seconds": 6.74, "train": 87.17111111111112, "lr": 0.0005842062427089636}
+small {"epoch": 26, "correct": 4408, "accuracy": 88.16, "loss": 0.4011147916316986, "samples": 5000, "seconds": 10.86, "train": 87.14, "lr": 0.0004452120012941825}
+small {"epoch": 27, "correct": 4404, "accuracy": 88.08, "loss": 0.39890679717063904, "samples": 5000, "seconds": 12.37, "train": 87.50444444444445, "lr": 0.0003246807093218286}
+small {"epoch": 28, "correct": 4404, "accuracy": 88.08, "loss": 0.39214515686035156, "samples": 5000, "seconds": 6.9, "train": 87.91555555555556, "lr": 0.00022402548598746697}
+small {"epoch": 29, "correct": 4411, "accuracy": 88.22, "loss": 0.3935908079147339, "samples": 5000, "seconds": 6.83, "train": 88.22888888888889, "lr": 0.0001444264217547444}
+small {"epoch": 30, "correct": 4425, "accuracy": 88.5, "loss": 0.38636112213134766, "samples": 5000, "seconds": 6.84, "train": 91.19777777777777, "lr": 8.681674287367176e-05}
+small {"epoch": 31, "correct": 4428, "accuracy": 88.56, "loss": 0.38497665524482727, "samples": 5000, "seconds": 6.84, "train": 91.3488888888889, "lr": 5.187187015609711e-05}
+small {"epoch": 32, "correct": 4427, "accuracy": 88.54, "loss": 0.38453325629234314, "samples": 5000, "seconds": 6.82, "train": 91.41111111111111, "lr": 4.0001500284232625e-05}

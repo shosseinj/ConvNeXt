@@ -1,0 +1,37 @@
+{
+  "depths": [
+    0,
+    2,
+    2,
+    1
+  ],
+  "dims": [
+    48,
+    96,
+    192,
+    256
+  ],
+  "expansion": [
+    2,
+    3,
+    4,
+    4
+  ],
+  "macs": 104790528,
+  "largest_tensor": 73728,
+  "parameters": 1891178,
+  "layers": 20,
+  "training_parameters": 1896570,
+  "epochs": 32,
+  "seed": 42,
+  "split_seed": 42,
+  "phase": "Foldable TTFS",
+  "batch_size": 512,
+  "lr": 0.004,
+  "augmentation": "reflect crop, horizontal flip, 10px cutout except last 3 epochs",
+  "ema_decay": 0.95,
+  "distillation_alpha": 0.6,
+  "temperature": 2.0,
+  "teacher": "results/cifar10/strong_ttfs/seed_42/teacher/best.pth",
+  "inference": "u = t-1; u0 = -RGB/255; u_out = clamp(conv(u)+offset,-1,0); residual min; head(-mean(u))"
+}

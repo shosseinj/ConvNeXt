@@ -1,0 +1,15 @@
+{
+  "source_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/one_layernorm_stage1_block0/seed_42/initial_checkpoint.pth",
+  "baseline_without_layernorm_checkpoint": "/home/sharif/Music/ConvNeXt/results/cifar10/fully_ttfs_no_layernorm_distilled/seed_42/best_checkpoint.pth",
+  "baseline_without_layernorm_validation_accuracy": 85.92,
+  "initial_one_layernorm_validation_accuracy": 84.94,
+  "layernorm_blocks": [
+    "stages.1.0"
+  ],
+  "student_layernorm_count": 1,
+  "additional_training_epochs": 10,
+  "first_epoch": 280,
+  "epoch_limit": 290,
+  "selection_metric": "validation accuracy only; no TTA",
+  "all_student_parameters_trainable": true
+}

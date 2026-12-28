@@ -1,0 +1,13 @@
+{
+  "seed": 173,
+  "split_seed": 42,
+  "epochs": 32,
+  "batch_size": 512,
+  "lr": 0.003,
+  "validation_samples": 5000,
+  "training_samples": 45000,
+  "training_only": true,
+  "augmentation": "reflect crop, flip, cutout",
+  "label_smoothing": 0.1,
+  "ema_decay": 0.95
+}

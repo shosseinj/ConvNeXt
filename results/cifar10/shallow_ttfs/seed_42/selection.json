@@ -1,0 +1,185 @@
+{
+  "selected": "five",
+  "trials": {
+    "four": {
+      "macs": 81308160,
+      "largest_tensor": 98304,
+      "parameters": 1546586,
+      "layers": 17,
+      "depths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "dims": [
+        48,
+        96,
+        192,
+        256
+      ],
+      "expansion": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "epoch": 30,
+      "training_parameters": 1550538,
+      "training_validation": {
+        "correct": 4577,
+        "accuracy": 91.54,
+        "loss": 0.31116971373558044,
+        "samples": 5000
+      },
+      "validation": {
+        "correct": 4578,
+        "accuracy": 91.56,
+        "loss": 0.3111722767353058,
+        "samples": 5000
+      },
+      "quantized_validation": {
+        "accuracy": 91.46,
+        "correct": 4573,
+        "samples": 5000
+      },
+      "max_logit_delta_after_folding": 1.3709068298339844e-05,
+      "int8_bytes": 1574320
+    },
+    "five": {
+      "macs": 100293120,
+      "largest_tensor": 98304,
+      "parameters": 1844378,
+      "layers": 20,
+      "depths": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "dims": [
+        48,
+        96,
+        192,
+        256
+      ],
+      "expansion": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "epoch": 29,
+      "training_parameters": 1849482,
+      "training_validation": {
+        "correct": 4599,
+        "accuracy": 91.98,
+        "loss": 0.3007153868675232,
+        "samples": 5000
+      },
+      "validation": {
+        "correct": 4600,
+        "accuracy": 92.0,
+        "loss": 0.3007064461708069,
+        "samples": 5000
+      },
+      "quantized_validation": {
+        "accuracy": 91.86,
+        "correct": 4593,
+        "samples": 5000
+      },
+      "max_logit_delta_after_folding": 1.3768672943115234e-05,
+      "int8_bytes": 1880176
+    },
+    "shift": {
+      "macs": 104790528,
+      "largest_tensor": 73728,
+      "parameters": 1891178,
+      "layers": 20,
+      "depths": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "dims": [
+        48,
+        96,
+        192,
+        256
+      ],
+      "expansion": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "epoch": 31,
+      "training_parameters": 1896570,
+      "training_validation": {
+        "correct": 4574,
+        "accuracy": 91.48,
+        "loss": 0.31653374433517456,
+        "samples": 5000
+      },
+      "validation": {
+        "correct": 4574,
+        "accuracy": 91.48,
+        "loss": 0.31655871868133545,
+        "samples": 5000
+      },
+      "quantized_validation": {
+        "accuracy": 91.4,
+        "correct": 4570,
+        "samples": 5000
+      },
+      "max_logit_delta_after_folding": 1.5139579772949219e-05,
+      "int8_bytes": 1928992
+    },
+    "small": {
+      "macs": 25640192,
+      "largest_tensor": 65536,
+      "parameters": 351946,
+      "layers": 20,
+      "depths": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "dims": [
+        32,
+        64,
+        96,
+        128
+      ],
+      "expansion": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "epoch": 31,
+      "training_parameters": 353930,
+      "training_validation": {
+        "correct": 4428,
+        "accuracy": 88.56,
+        "loss": 0.38497665524482727,
+        "samples": 5000
+      },
+      "validation": {
+        "correct": 4430,
+        "accuracy": 88.6,
+        "loss": 0.3849858343601227,
+        "samples": 5000
+      },
+      "quantized_validation": {
+        "accuracy": 88.42,
+        "correct": 4421,
+        "samples": 5000
+      },
+      "max_logit_delta_after_folding": 1.4066696166992188e-05,
+      "int8_bytes": 365904
+    }
+  }
+}

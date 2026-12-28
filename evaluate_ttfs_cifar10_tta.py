@@ -44,7 +44,10 @@ def parse_args():
         required=True,
         help="Checkpoint path; repeat this argument for a model ensemble.",
     )
-    parser.add_argument("--data_path", default="../cifar_data")
+    parser.add_argument(
+        "--data_path", default="../cifar_data",
+        help="CIFAR batch-file root, or a CIFAR-10 image root containing test/<class>/.",
+    )
     parser.add_argument(
         "--dataset",
         choices=("auto", "cifar10", "cifar100"),
@@ -129,6 +132,8 @@ def build_model(checkpoint):
         spike_dropout=0.0,
         pw2_mode=architecture.get("pw2_mode", "ttfs"),
         ttfs_norm_mode=architecture.get("ttfs_norm_mode", "none"),
+        layernorm_blocks=architecture.get("layernorm_blocks"),
+        normalization_type=architecture.get("normalization_type", "layernorm"),
         final_score_norm=bool(architecture.get("final_score_norm", False)),
         dwconv_mode=architecture.get("dwconv_mode", "dense"),
         downsample_mode=architecture.get("downsample_mode", "dense"),
@@ -183,6 +188,22 @@ def encode(images, t_min, t_max):
     if images.min().item() < -1e-6 or images.max().item() > 1.0 + 1e-6:
         raise ValueError("TTFS evaluator expects raw images in [0,1]")
     return t_min + (1.0 - images) * (t_max - t_min)
+
+
+def load_test_dataset(data_path, dataset_name, download=False):
+    test_dir = Path(data_path) / "test"
+    if dataset_name == "cifar10" and test_dir.is_dir():
+        dataset = datasets.ImageFolder(test_dir, transform=transforms.ToTensor())
+        if tuple(dataset.classes) != CIFAR10_CLASSES:
+            raise RuntimeError(
+                "CIFAR-10 test folders must match the checkpoint class order: "
+                f"{CIFAR10_CLASSES}; found {tuple(dataset.classes)}"
+            )
+        return dataset
+    dataset_class = datasets.CIFAR100 if dataset_name == "cifar100" else datasets.CIFAR10
+    return dataset_class(
+        root=data_path, train=False, transform=transforms.ToTensor(), download=download,
+    )
 
 
 def shifted_views(images):
@@ -422,14 +443,8 @@ def main():
             f"Checkpoint has {checkpoint_num_classes} output classes, but "
             f"--dataset {dataset_name} requires {expected_classes}"
         )
-    dataset_class = datasets.CIFAR100 if dataset_name == "cifar100" else datasets.CIFAR10
     dataset_display_name = "CIFAR-100" if dataset_name == "cifar100" else "CIFAR-10"
-    dataset = dataset_class(
-        root=args.data_path,
-        train=False,
-        transform=transforms.ToTensor(),
-        download=args.download,
-    )
+    dataset = load_test_dataset(args.data_path, dataset_name, args.download)
     class_names = tuple(dataset.classes)
     loader = DataLoader(
         dataset,

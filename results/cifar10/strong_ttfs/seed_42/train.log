@@ -1,0 +1,76 @@
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Initial validation {'correct': 4568, 'samples': 5000, 'accuracy': 91.36, 'loss': 0.34209612011909485} teacher 93.98
+{"epoch": 1, "accuracy": 91.12, "train": 82.5892361111111, "loss": 0.34150370955467224, "seconds": 38.81, "lr": 0.00018322727272727273, "strength": 1.0}
+{"epoch": 2, "accuracy": 90.74, "train": 82.72610243055556, "loss": 0.34324198961257935, "seconds": 36.15, "lr": 0.00031922727272727273, "strength": 1.0}
+{"epoch": 3, "accuracy": 90.92, "train": 80.30838541666667, "loss": 0.3453533351421356, "seconds": 36.2, "lr": 0.0003191594233927116, "strength": 1.0}
+{"epoch": 4, "accuracy": 90.86, "train": 82.23297743055555, "loss": 0.3448890149593353, "seconds": 36.17, "lr": 0.0003166276801131573, "strength": 1.0}
+{"epoch": 5, "accuracy": 90.68, "train": 81.07338541666667, "loss": 0.3455828130245209, "seconds": 36.17, "lr": 0.00031243248099829856, "strength": 1.0}
+{"epoch": 6, "accuracy": 90.52, "train": 80.57891493055556, "loss": 0.3446870744228363, "seconds": 36.23, "lr": 0.0003066197895275397, "strength": 1.0}
+{"epoch": 7, "accuracy": 90.9, "train": 78.0937673611111, "loss": 0.3422640860080719, "seconds": 36.29, "lr": 0.0002992532907650182, "strength": 1.0}
+{"epoch": 8, "accuracy": 90.9, "train": 81.89499131944444, "loss": 0.33676981925964355, "seconds": 36.3, "lr": 0.0002904136936127153, "strength": 1.0}
+{"epoch": 9, "accuracy": 91.02, "train": 80.76675347222222, "loss": 0.3359534740447998, "seconds": 36.07, "lr": 0.00028019784654683614, "strength": 1.0}
+{"epoch": 10, "accuracy": 91.0, "train": 82.39622395833334, "loss": 0.33240896463394165, "seconds": 35.96, "lr": 0.00026871767652563794, "strength": 1.0}
+{"epoch": 11, "accuracy": 90.88, "train": 80.97852430555555, "loss": 0.3301059305667877, "seconds": 36.19, "lr": 0.000256098962694253, "strength": 1.0}
+{"epoch": 12, "accuracy": 91.18, "train": 81.51921875, "loss": 0.32626327872276306, "seconds": 35.38, "lr": 0.00024247995832205364, "strength": 1.0}
+{"epoch": 13, "accuracy": 91.7, "train": 82.97828125, "loss": 0.32085394859313965, "seconds": 35.53, "lr": 0.00022800987607090144, "strength": 1.0}
+{"epoch": 14, "accuracy": 91.66, "train": 81.604296875, "loss": 0.32017433643341064, "seconds": 51.29, "lr": 0.0002128472531899996, "strength": 1.0}
+{"epoch": 15, "accuracy": 91.4, "train": 83.14659722222223, "loss": 0.32036879658699036, "seconds": 81.84, "lr": 0.00019715821454861394, "strength": 1.0}
+{"epoch": 16, "accuracy": 91.56, "train": 85.122109375, "loss": 0.31575316190719604, "seconds": 81.97, "lr": 0.000181114652537242, "strength": 1.0}
+{"epoch": 17, "accuracy": 91.72, "train": 85.64428819444444, "loss": 0.3143358826637268, "seconds": 82.04, "lr": 0.00016489234377861143, "strength": 1.0}
+{"epoch": 18, "accuracy": 92.04, "train": 85.82980902777778, "loss": 0.3101285696029663, "seconds": 82.14, "lr": 0.00014866902328221823, "strength": 1.0}
+{"epoch": 19, "accuracy": 91.88, "train": 84.51096354166667, "loss": 0.3111363649368286, "seconds": 82.12, "lr": 0.000132622437142369, "strength": 1.0}
+{"epoch": 20, "accuracy": 91.74, "train": 84.4512673611111, "loss": 0.3125242292881012, "seconds": 82.43, "lr": 0.00011692839511477585, "strength": 1.0}
+{"epoch": 21, "accuracy": 91.68, "train": 85.01566840277778, "loss": 0.3124741315841675, "seconds": 82.52, "lr": 0.00010175884440808258, "strength": 1.0}
+{"epoch": 22, "accuracy": 91.92, "train": 83.6965625, "loss": 0.311557799577713, "seconds": 84.99, "lr": 8.727998579426427e-05, "strength": 1.0}
+{"epoch": 23, "accuracy": 91.92, "train": 86.514921875, "loss": 0.30829912424087524, "seconds": 82.19, "lr": 7.365045267818992e-05, "strength": 1.0}
+{"epoch": 24, "accuracy": 92.08, "train": 86.04657986111111, "loss": 0.3065153956413269, "seconds": 82.57, "lr": 6.101957307684232e-05, "strength": 1.0}
+{"epoch": 25, "accuracy": 92.28, "train": 88.70881076388889, "loss": 0.30509302020072937, "seconds": 82.65, "lr": 4.952573355031535e-05, "strength": 0.875}
+{"epoch": 26, "accuracy": 92.16, "train": 88.09529513888889, "loss": 0.30422621965408325, "seconds": 81.93, "lr": 3.9294863009702255e-05, "strength": 0.75}
+{"epoch": 27, "accuracy": 92.14, "train": 91.95682291666667, "loss": 0.3047625422477722, "seconds": 82.9, "lr": 3.0439053013593208e-05, "strength": 0.625}
+{"epoch": 28, "accuracy": 92.22, "train": 92.10620659722223, "loss": 0.3043650984764099, "seconds": 83.02, "lr": 2.305532966950297e-05, "strength": 0.5}
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Initial validation {'correct': 4568, 'samples': 5000, 'accuracy': 91.36, 'loss': 0.34209612011909485} teacher 93.98
+{"epoch": 29, "accuracy": 92.32, "train": 93.08498263888889, "loss": 0.30323877930641174, "seconds": 84.92, "lr": 1.7224590595532884e-05, "strength": 0.375}
+{"epoch": 30, "accuracy": 92.32, "train": 91.71916666666667, "loss": 0.30166658759117126, "seconds": 82.45, "lr": 1.3010718589137947e-05, "strength": 0.25}
+{"epoch": 31, "accuracy": 92.48, "train": 95.291171875, "loss": 0.3010157346725464, "seconds": 82.62, "lr": 1.045988171382963e-05, "strength": 0.125}
+{"epoch": 32, "accuracy": 92.26, "train": 96.72, "loss": 0.30122753977775574, "seconds": 82.59, "lr": 9.6000274722107e-06, "strength": 0.0}
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Selected by validation results/cifar10/strong_ttfs/seed_42/student/best.pth {'correct': 4624, 'samples': 5000, 'accuracy': 92.48, 'loss': 0.3010157346725464}
+{
+  "path": "results/cifar10/strong_ttfs/seed_42/student/best.pth",
+  "epoch": 31,
+  "dims": [
+    96,
+    192,
+    224,
+    208
+  ],
+  "depths": [
+    0,
+    2,
+    4,
+    2
+  ],
+  "parameters": 3907123,
+  "macs": 342897184,
+  "validation": {
+    "correct": 4624,
+    "samples": 5000,
+    "accuracy": 92.48,
+    "loss": 0.3010157346725464
+  },
+  "validation_precision": "cuda_amp",
+  "test": {
+    "correct": 9222,
+    "samples": 10000,
+    "accuracy": 92.22,
+    "loss": 0.30781689286231995
+  },
+  "test_precision": "FP32",
+  "tta": false,
+  "selection": "best validation accuracy then smallest parameter count",
+  "target_met": true
+}

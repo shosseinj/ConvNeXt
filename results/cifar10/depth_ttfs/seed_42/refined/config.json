@@ -1,0 +1,31 @@
+{
+  "dims": [
+    96,
+    192,
+    224,
+    208
+  ],
+  "depths": [
+    0,
+    2,
+    4,
+    2
+  ],
+  "parent": "results/cifar10/depth_ttfs/seed_42/eight/best.pth",
+  "parameters": 3907123,
+  "macs": 342897184,
+  "seed": 42,
+  "epochs": 14,
+  "batch_size": 256,
+  "lr": [
+    3.5e-05,
+    0.0002
+  ],
+  "teacher": "results/cifar10/fpga_block_recovery/seed_42/best_checkpoint.pth",
+  "temperature": 2.0,
+  "distillation_alpha": 0.8,
+  "augmentation": "reflection crop, flip, 6x6 cutout",
+  "phase": "Full fine-tuning",
+  "ema_decay": 0.99,
+  "weight_source": "ema"
+}

@@ -1,0 +1,9 @@
+/home/sharif/Music/whisper/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/sharif/Music/ConvNeXt/evaluation/strong_ttfs/train.py", line 191, in <module>
+    assert [r["epoch"] for r in rows] == list(range(1, EPOCHS + 1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

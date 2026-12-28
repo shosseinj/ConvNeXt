@@ -1,0 +1,217 @@
+{
+  "dataset": "CIFAR-10 test",
+  "device": "cuda",
+  "amp": true,
+  "checkpoints": [
+    {
+      "path": "/home/sharif/Music/ConvNeXt/results/cifar10/fully_ttfs_no_layernorm_distilled/seed_42/best_checkpoint.pth",
+      "weights_source": "model",
+      "best_validation_accuracy": 85.92,
+      "best_epoch": 279,
+      "integrity": {
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "shape_mismatches": []
+      }
+    }
+  ],
+  "architecture": {
+    "num_classes": 10,
+    "dims": [
+      96,
+      192,
+      384,
+      768
+    ],
+    "depths": [
+      2,
+      2,
+      6,
+      2
+    ],
+    "input_resolution": [
+      32,
+      32
+    ],
+    "depthwise_kernel_size": 3,
+    "dwconv_mode": "ttfs",
+    "downsample_mode": "ttfs",
+    "residual_operator": "min",
+    "force_positive_weights": false,
+    "force_positive_pointwise_weights": false,
+    "pointwise_weight_parameterization": "signed",
+    "pw2_mode": "ttfs",
+    "ttfs_norm_mode": "none",
+    "final_score_norm": false,
+    "downsample_kernel_size": 3,
+    "downsample_stride": 2,
+    "downsample_padding": 1,
+    "stage_delays": [
+      0.05,
+      0.02,
+      0.01,
+      0.01
+    ],
+    "delay_parameterization": "max_delay * sigmoid(raw_delay)",
+    "stem": {
+      "in_channels": 3,
+      "out_channels": 96,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    }
+  },
+  "ttfs_time_range": [
+    0.0,
+    1.0
+  ],
+  "results": [
+    {
+      "mode": "none",
+      "models": 1,
+      "views_per_model": 1,
+      "forward_passes_per_sample": 1,
+      "loss": 0.5050913096427917,
+      "accuracy": 85.6,
+      "correct": 8560,
+      "samples": 10000,
+      "seconds": 5.3777735233306885,
+      "per_class_accuracy": {
+        "airplane": 88.2,
+        "automobile": 93.6,
+        "bird": 80.5,
+        "cat": 72.3,
+        "deer": 86.1,
+        "dog": 74.9,
+        "frog": 90.4,
+        "horse": 87.6,
+        "ship": 92.3,
+        "truck": 90.1
+      },
+      "confusion_matrix": [
+        [
+          882,
+          15,
+          33,
+          9,
+          6,
+          3,
+          6,
+          6,
+          26,
+          14
+        ],
+        [
+          10,
+          936,
+          3,
+          4,
+          0,
+          2,
+          4,
+          1,
+          6,
+          34
+        ],
+        [
+          40,
+          1,
+          805,
+          35,
+          44,
+          30,
+          28,
+          10,
+          2,
+          5
+        ],
+        [
+          12,
+          1,
+          48,
+          723,
+          39,
+          111,
+          34,
+          18,
+          5,
+          9
+        ],
+        [
+          8,
+          1,
+          35,
+          30,
+          861,
+          17,
+          21,
+          22,
+          5,
+          0
+        ],
+        [
+          11,
+          2,
+          29,
+          138,
+          35,
+          749,
+          13,
+          21,
+          1,
+          1
+        ],
+        [
+          8,
+          0,
+          23,
+          35,
+          17,
+          9,
+          904,
+          3,
+          0,
+          1
+        ],
+        [
+          14,
+          1,
+          20,
+          28,
+          27,
+          27,
+          3,
+          876,
+          2,
+          2
+        ],
+        [
+          36,
+          10,
+          9,
+          5,
+          1,
+          0,
+          3,
+          2,
+          923,
+          11
+        ],
+        [
+          25,
+          48,
+          3,
+          4,
+          0,
+          1,
+          2,
+          3,
+          13,
+          901
+        ]
+      ]
+    }
+  ],
+  "best_reported_mode": "none",
+  "note": "Report all predeclared TTA modes. Selecting a TTA recipe after seeing test labels is not a training improvement."
+}

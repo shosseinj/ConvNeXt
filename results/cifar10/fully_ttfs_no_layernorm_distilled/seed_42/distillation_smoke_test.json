@@ -1,0 +1,16 @@
+{
+  "student_source_best_validation_accuracy": 85.86,
+  "student_source_epoch": 264,
+  "teacher_checkpoint": "best_checkpoint.pth",
+  "student_layernorm_modules": 0,
+  "teacher_frozen": true,
+  "teacher_weights_unchanged_after_smoke_step": true,
+  "student_weights_changed_after_smoke_step": true,
+  "alpha": 0.7,
+  "temperature": 2.0,
+  "amp_training_batch_size": 128,
+  "smoke_step_loss": 0.4647037088871002,
+  "smoke_step_classification_loss": 0.5380151271820068,
+  "smoke_step_distillation_loss": 0.4332845211029053,
+  "note": "Smoke step used training images only. Validation and test never use the teacher."
+}

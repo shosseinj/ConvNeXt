@@ -1,0 +1,12 @@
+{"removed": null, "depths": [0, 2, 5, 2], "parameters": 19515668, "macs": 811752960, "accuracy": 93.8, "correct": 4690, "samples": 5000}
+{"removed": "stages.1.0", "depths": [0, 1, 5, 2], "parameters": 19216147, "macs": 735813120, "accuracy": 20.5078125, "correct": 210, "samples": 1024}
+{"removed": "stages.1.1", "depths": [0, 1, 5, 2], "parameters": 19216147, "macs": 735813120, "accuracy": 53.02734375, "correct": 543, "samples": 1024}
+{"removed": "stages.2.0", "depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "accuracy": 81.54296875, "correct": 835, "samples": 1024}
+{"removed": "stages.2.1", "depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "accuracy": 84.765625, "correct": 868, "samples": 1024}
+{"removed": "stages.2.2", "depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "accuracy": 91.2109375, "correct": 934, "samples": 1024}
+{"removed": "stages.2.3", "depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "accuracy": 89.6484375, "correct": 918, "samples": 1024}
+{"removed": "stages.2.4", "depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "accuracy": 89.2578125, "correct": 914, "samples": 1024}
+{"removed": "stages.3.0", "depths": [0, 2, 5, 1], "parameters": 14778643, "macs": 736144896, "accuracy": 85.25390625, "correct": 873, "samples": 1024}
+{"removed": "stages.3.1", "depths": [0, 2, 5, 1], "parameters": 14778643, "macs": 736144896, "accuracy": 72.36328125, "correct": 741, "samples": 1024}
+{"removed": "stages.2.2", "depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "accuracy": 91.22, "correct": 4561, "samples": 5000}
+{"removed": "stages.2.3", "depths": [0, 2, 4, 2], "parameters": 18326803, "macs": 736034304, "accuracy": 90.04, "correct": 4502, "samples": 5000}

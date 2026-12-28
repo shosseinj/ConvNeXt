@@ -908,6 +908,25 @@ from timm.layers import DropPath, trunc_normal_
 from timm.models import register_model
 
 
+class DynamicTanh(nn.Module):
+    """DyT: per-layer scalar alpha and per-channel affine, without statistics.
+
+    Implements https://github.com/jiachenzhu/DyT for channels-last scores.
+    """
+
+    def __init__(self, normalized_shape, alpha_init_value=0.5):
+        super().__init__()
+        if isinstance(normalized_shape, int):
+            normalized_shape = (normalized_shape,)
+        self.normalized_shape = tuple(normalized_shape)
+        self.alpha = nn.Parameter(torch.full((1,), float(alpha_init_value)))
+        self.weight = nn.Parameter(torch.ones(self.normalized_shape))
+        self.bias = nn.Parameter(torch.zeros(self.normalized_shape))
+
+    def forward(self, x):
+        return torch.tanh(self.alpha * x) * self.weight + self.bias
+
+
 def register_local_model(function):
     """Register the local ConvNeXt entrypoint while silencing its expected override warning."""
     with warnings.catch_warnings():
@@ -951,12 +970,69 @@ def call_spiking_torch(tj, W, D_i, t_min_prev, t_min, t_max):
     return ti
 
 
-def call_spiking_linear(tj, weight, D_i, t_min, t_max):
-    """Apply the analytic TTFS transform using native Linear weight layout."""
+class _TTFSUpperClampSurrogate(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, times, t_max, slope):
+        ctx.save_for_backward(times < t_max)
+        ctx.slope = slope
+        return torch.where(times < t_max, times, t_max)
+
+    @staticmethod
+    def backward(ctx, gradient):
+        (active,) = ctx.saved_tensors
+        scale = active.to(gradient.dtype) * (1.0 - ctx.slope) + ctx.slope
+        return gradient * scale, None, None
+
+
+class _TTFSMinimumSurrogate(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, identity, branch, slope):
+        ctx.save_for_backward(identity < branch, identity == branch)
+        ctx.identity_shape = identity.shape
+        ctx.branch_shape = branch.shape
+        ctx.slope = slope
+        return torch.minimum(identity, branch)
+
+    @staticmethod
+    def backward(ctx, gradient):
+        earlier, tied = ctx.saved_tensors
+        exact = earlier.to(gradient.dtype) + 0.5 * tied.to(gradient.dtype)
+        identity_scale = (1.0 - ctx.slope) * exact + 0.5 * ctx.slope
+        return (
+            (gradient * identity_scale).sum_to_size(ctx.identity_shape),
+            (gradient * (1.0 - identity_scale)).sum_to_size(ctx.branch_shape),
+            None,
+        )
+
+
+def ttfs_upper_clamp(times, t_max, surrogate_slope=0.0):
+    """Preserve hard spike times, optionally leak gradients above the cutoff."""
+    if surrogate_slope > 0.0 and torch.is_grad_enabled():
+        return _TTFSUpperClampSurrogate.apply(times, t_max, surrogate_slope)
+    return torch.where(times < t_max, times, t_max)
+
+
+def configure_ttfs_surrogate(model, slope=0.0):
+    """Set an opt-in training rule; this adds no parameters or inference operations."""
+    if not 0.0 <= slope <= 1.0:
+        raise ValueError("TTFS surrogate slope must be in [0,1]")
+    for module in model.modules():
+        if isinstance(module, (SpikingBlock, ContinuousTTFSConv2d)):
+            module.surrogate_slope = float(slope)
+
+
+def spiking_linear_raw_times(tj, weight, D_i, t_min, t_max):
+    """Compute analytic spike times before the upper cutoff."""
     threshold = (t_max - t_min) - D_i
     delta = tj - t_min
-    ti = F.linear(delta, weight, bias=None) + threshold + t_min
-    return torch.where(ti < t_max, ti, t_max)
+    return F.linear(delta, weight, bias=None) + threshold + t_min
+
+
+def call_spiking_linear(tj, weight, D_i, t_min, t_max, surrogate_slope=0.0):
+    """Apply the analytic TTFS transform using native Linear weight layout."""
+    return ttfs_upper_clamp(
+        spiking_linear_raw_times(tj, weight, D_i, t_min, t_max), t_max, surrogate_slope
+    )
 
 
 class ContinuousTTFSConv2d(nn.Module):
@@ -971,6 +1047,7 @@ class ContinuousTTFSConv2d(nn.Module):
         self.t_min = float(t_min)
         self.t_max = float(t_max)
         self.force_positive_weights = bool(force_positive_weights)
+        self.surrogate_slope = 0.0
         self.max_delay = 0.9 * (self.t_max - self.t_min)
         if self.max_delay <= 0.0:
             raise ValueError("t_max must be greater than t_min")
@@ -1045,7 +1122,8 @@ class ContinuousTTFSConv2d(nn.Module):
         delay = self.max_delay * torch.sigmoid(self.D_conv)
         threshold = (t_max - t_min) - delay.to(device=device, dtype=dtype)
         ti = projected + threshold.view(1, -1, 1, 1) + t_min
-        return torch.where(ti < t_max, ti, t_max)
+        slope = self.surrogate_slope if self.training else 0.0
+        return ttfs_upper_clamp(ti, t_max, slope)
 
 
 class Block(nn.Module):
@@ -1218,6 +1296,9 @@ class SpikingBlock(nn.Module):
         )
         self.pw1 = orig_block.pwconv1
         self.pw2 = orig_block.pwconv2
+        self.surrogate_slope = 0.0
+        self.capture_raw_times = False
+        self.raw_mid = self.raw_out = None
         self.residual_operator = str(residual_operator).strip().lower()
         if self.residual_operator not in {"min", "mean", "learnable_gate"}:
             raise ValueError(
@@ -1330,6 +1411,10 @@ class SpikingBlock(nn.Module):
 
     def combine_residual(self, identity_time, branch_time):
         if self.residual_operator == "min":
+            if self.training and self.surrogate_slope > 0.0 and torch.is_grad_enabled():
+                return _TTFSMinimumSurrogate.apply(
+                    identity_time, branch_time, self.surrogate_slope
+                )
             return torch.minimum(identity_time, branch_time)
         if self.residual_operator == "mean":
             return (identity_time + branch_time) * 0.5
@@ -1364,9 +1449,13 @@ class SpikingBlock(nn.Module):
         dtype = x_flat.dtype
         # Smooth bounded delay: max_delay * sigmoid(raw_delay).
         D_mid = self._bounded_delay(self.D_mid, device=device, dtype=dtype)
-        t_mid = call_spiking_linear(
-            x_flat, W1, D_mid, self.t_min, self.t_max
-        )
+        slope = self.surrogate_slope if self.training else 0.0
+        self.raw_mid = self.raw_out = None
+        if self.capture_raw_times and self.training:
+            self.raw_mid = spiking_linear_raw_times(x_flat, W1, D_mid, self.t_min, self.t_max)
+            t_mid = ttfs_upper_clamp(self.raw_mid, self.t_max, slope)
+        else:
+            t_mid = call_spiking_linear(x_flat, W1, D_mid, self.t_min, self.t_max, slope)
         self.t_mid_spike = None if self.training else t_mid.detach()
         self.t_pw2_input_spike = None if self.training else t_mid.detach()
 
@@ -1378,9 +1467,11 @@ class SpikingBlock(nn.Module):
             D_out = self._bounded_delay(
                 self.D_out, device=device, dtype=dtype
             )
-            t_out = call_spiking_linear(
-                t_mid, W2, D_out, self.t_min, self.t_max
-            )
+            if self.capture_raw_times and self.training:
+                self.raw_out = spiking_linear_raw_times(t_mid, W2, D_out, self.t_min, self.t_max)
+                t_out = ttfs_upper_clamp(self.raw_out, self.t_max, slope)
+            else:
+                t_out = call_spiking_linear(t_mid, W2, D_out, self.t_min, self.t_max, slope)
         else:
             scores_mid = -t_mid
             if self.force_positive_pointwise_weights:
@@ -1413,7 +1504,8 @@ class ConvNeXtSpiking(ConvNeXt):
     def __init__(self, *args, t_min=0.0, t_max=1.0, head_dropout=0.0,
                  spike_dropout=0.0, pw2_mode="ttfs", init_delay=0.0,
                  stage_delays=None, ttfs_norm_mode="none",
-                 final_score_norm=False, downsample_mode="dense",
+                 final_score_norm=False, downsample_mode="dense", layernorm_blocks=None,
+                 normalization_type="layernorm",
                  dwconv_mode="dense", residual_operator="min",
                  force_positive_pointwise_weights=False,
                  pointwise_weight_parameterization="signed", **kwargs):
@@ -1444,6 +1536,18 @@ class ConvNeXtSpiking(ConvNeXt):
         self.downsample_mode = str(downsample_mode).strip().lower()
         self.dwconv_mode = str(dwconv_mode).strip().lower()
         self.residual_operator = str(residual_operator).strip().lower()
+        self.layernorm_blocks = None
+        if layernorm_blocks is not None:
+            if isinstance(layernorm_blocks, str):
+                raise ValueError("layernorm_blocks must be a sequence of block names")
+            names = tuple(layernorm_blocks)
+            available = tuple(
+                f"stages.{i}.{j}" for i, stage in enumerate(self.stages)
+                for j, _ in enumerate(stage)
+            )
+            if len(set(names)) != len(names) or set(names) - set(available):
+                raise ValueError(f"Invalid or duplicate LayerNorm blocks: {names}")
+            self.layernorm_blocks = tuple(name for name in available if name in names)
         if self.downsample_mode not in {"dense", "ttfs"}:
             raise ValueError("downsample_mode must be 'dense' or 'ttfs'")
         if self.dwconv_mode not in {"dense", "ttfs"}:
@@ -1472,7 +1576,12 @@ class ConvNeXtSpiking(ConvNeXt):
         # replace blocks in stages with SpikingBlock wrappers preserving weights
         for si, stage in enumerate(self.stages):
             new_blocks = []
-            for b in stage:
+            for bi, b in enumerate(stage):
+                block_norm_mode = ttfs_norm_mode
+                if self.layernorm_blocks is not None:
+                    block_norm_mode = (
+                        "score_layernorm" if f"stages.{si}.{bi}" in self.layernorm_blocks else "none"
+                    )
                 spb = SpikingBlock(
                     b, t_min=t_min, t_max=t_max,
                     force_positive_weights=self.force_positive_weights,
@@ -1485,7 +1594,7 @@ class ConvNeXtSpiking(ConvNeXt):
                     init_delay=self.stage_delays[si],
                     spike_dropout=spike_dropout,
                     pw2_mode=pw2_mode,
-                    ttfs_norm_mode=ttfs_norm_mode,
+                    ttfs_norm_mode=block_norm_mode,
                     dwconv_mode=self.dwconv_mode,
                     residual_operator=self.residual_operator,
                 )
@@ -1500,6 +1609,15 @@ class ConvNeXtSpiking(ConvNeXt):
             nn.LayerNorm(self.head.in_features, eps=1e-6)
             if final_score_norm else nn.Identity()
         )
+        self.normalization_type = str(normalization_type).strip().lower()
+        if self.normalization_type not in {"layernorm", "dyt"}:
+            raise ValueError("normalization_type must be 'layernorm' or 'dyt'")
+        if self.normalization_type == "dyt":
+            # Retain exactly the selected sites, including the head when enabled.
+            for name, module in tuple(self.named_modules()):
+                if isinstance(module, nn.LayerNorm):
+                    replacement = DynamicTanh(module.normalized_shape)
+                    self.set_submodule(name, replacement)
         # Dropout is applied only to dense scores, never to TTFS spike times.
         self.head_dropout = nn.Dropout(p=float(head_dropout))
 

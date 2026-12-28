@@ -1,0 +1,171 @@
+{
+  "experiment": {
+    "experiment_name": "cifar10_fully_ttfs_no_layernorm_seed42",
+    "date_time": "2026-11-04T01:22:05-06:00",
+    "output_directory": "/home/sharif/Music/ConvNeXt/results/cifar10/fully_ttfs_no_layernorm/seed_42",
+    "notes": null,
+    "seed": 42,
+    "status": "completed",
+    "updated_at": "2026-11-04T02:31:18-06:00"
+  },
+  "dataset": {
+    "dataset_name": "CIFAR-10",
+    "number_of_classes": 10,
+    "input_resolution": [
+      32,
+      32
+    ],
+    "train_sample_count": 45000,
+    "validation_sample_count": 5000,
+    "test_sample_count": 10000,
+    "preprocessing": "augmentation, ToTensor/RandomErasing, optional Mixup/CutMix, then continuous TTFS encoding",
+    "augmentation": "training: RandomCrop(32,padding=4), RandomHorizontalFlip, RandAugment(enabled=True,ops=2,magnitude=9), RandomErasing(p=0.1), Mixup(alpha=0.2), CutMix(alpha=1.0); validation/test: ToTensor only"
+  },
+  "architecture": {
+    "dims": [
+      96,
+      192,
+      384,
+      768
+    ],
+    "depths": [
+      2,
+      2,
+      6,
+      2
+    ],
+    "parameter_count": 20846218,
+    "stem_kernel": 3,
+    "stem_stride": 1,
+    "stem_padding": 1,
+    "depthwise_kernel_size": 3,
+    "depthwise_mode": "ttfs",
+    "downsample_kernel": 3,
+    "downsample_stride": 2,
+    "downsample_padding": 1,
+    "downsample_mode": "ttfs",
+    "residual_operator": "min",
+    "pw1_mode": "continuous TTFS",
+    "pw2_mode": "ttfs",
+    "pointwise_weight_parameterization": "signed",
+    "ttfs_norm_mode": "none",
+    "final_score_norm": false,
+    "spike_dropout": 0.0,
+    "delay_enabled": true,
+    "stage_delays": [
+      0.05,
+      0.02,
+      0.01,
+      0.01
+    ],
+    "delay_parameterization": "max_delay * sigmoid(raw_delay)",
+    "t_min": 0.0,
+    "t_max": 1.0
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 128,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "convolution_delay_learning_rate": null,
+    "delay_regularization_weight": 0.0,
+    "delay_regularization_definition": "mean effective bounded D_mid/D_out delay",
+    "lr_scheduler": "ReduceLROnPlateau(mode=max)",
+    "lr_scheduler_patience": 3,
+    "lr_scheduler_factor": 0.85,
+    "minimum_learning_rate": 1e-06,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "head_dropout": 0.1,
+    "mixup_alpha": 0.2,
+    "cutmix_alpha": 1.0,
+    "randaugment": true,
+    "randaugment_num_ops": 2,
+    "randaugment_magnitude": 9,
+    "random_erasing": 0.1,
+    "early_stopping_patience": 30,
+    "ema_enabled": false,
+    "ema_decay": null,
+    "pretrained_checkpoint": null,
+    "ann_pretrained_checkpoint": null,
+    "pretrained_initialization": {
+      "initialization_type": "ttfs_remove_layernorm",
+      "source_state": "model",
+      "transferred_parameter_keys": 133,
+      "excluded_source_keys": [
+        "final_norm.bias",
+        "final_norm.weight",
+        "stages.0.0.norm.bias",
+        "stages.0.0.norm.weight",
+        "stages.0.1.norm.bias",
+        "stages.0.1.norm.weight",
+        "stages.1.0.norm.bias",
+        "stages.1.0.norm.weight",
+        "stages.1.1.norm.bias",
+        "stages.1.1.norm.weight",
+        "stages.2.0.norm.bias",
+        "stages.2.0.norm.weight",
+        "stages.2.1.norm.bias",
+        "stages.2.1.norm.weight",
+        "stages.2.2.norm.bias",
+        "stages.2.2.norm.weight",
+        "stages.2.3.norm.bias",
+        "stages.2.3.norm.weight",
+        "stages.2.4.norm.bias",
+        "stages.2.4.norm.weight",
+        "stages.2.5.norm.bias",
+        "stages.2.5.norm.weight",
+        "stages.3.0.norm.bias",
+        "stages.3.0.norm.weight",
+        "stages.3.1.norm.bias",
+        "stages.3.1.norm.weight"
+      ],
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "source_checkpoint": "/home/sharif/Music/ConvNeXt/best_checkpoint.pth"
+    },
+    "constrained_finetune_initialization": null
+  },
+  "results": {
+    "best_epoch": 97,
+    "best_validation_accuracy": 81.0,
+    "final_train_accuracy": 59.518092634456856,
+    "final_validation_accuracy": 80.74,
+    "test_accuracy": 80.83,
+    "test_loss": 0.9643587874412537,
+    "training_time_seconds": 4152.476734638214,
+    "checkpoint_path": "/home/sharif/Music/ConvNeXt/results/cifar10/fully_ttfs_no_layernorm/seed_42/best_checkpoint.pth",
+    "delay_regularization_weight": 0.0,
+    "final_effective_delays": {
+      "definition": "mean effective bounded D_mid/D_out delay",
+      "overall_mean": 0.12011660635471344,
+      "per_stage": [
+        {
+          "stage": 0,
+          "mid": 0.2051331177353859,
+          "out": 0.20492490381002426
+        },
+        {
+          "stage": 1,
+          "mid": 0.14756862819194794,
+          "out": 0.1469772681593895
+        },
+        {
+          "stage": 2,
+          "mid": 0.11397389695048332,
+          "out": 0.11275704205036163
+        },
+        {
+          "stage": 3,
+          "mid": 0.11226129904389381,
+          "out": 0.11215684562921524
+        }
+      ]
+    }
+  },
+  "optional_evaluation": {
+    "activation_sparsity": null,
+    "dense_macs_per_sample": null,
+    "theoretical_synops_per_sample": null
+  }
+}

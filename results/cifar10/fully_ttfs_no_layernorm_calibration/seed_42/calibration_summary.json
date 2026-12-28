@@ -1,0 +1,226 @@
+{
+  "steps": 500,
+  "selected_blocks": [
+    "stages.2.0",
+    "stages.2.1",
+    "stages.2.2",
+    "stages.2.4"
+  ],
+  "seconds": 44.54668068885803,
+  "baseline_validation": {
+    "accuracy": 85.92,
+    "correct": 4296,
+    "samples": 5000
+  },
+  "best_validation": {
+    "accuracy": 85.92,
+    "correct": 4296,
+    "samples": 5000
+  },
+  "last_validation": {
+    "accuracy": 79.66,
+    "correct": 3983,
+    "samples": 5000
+  },
+  "best_step": 0,
+  "baseline_activity": {
+    "samples": 64,
+    "blocks": {
+      "stages.0.0": {
+        "branch_wins_fraction": 0.0009584426879882812,
+        "silent_fraction": 0.5625
+      },
+      "stages.0.1": {
+        "branch_wins_fraction": 0.0003598531087239583,
+        "silent_fraction": 0.4895833333333333
+      },
+      "stages.1.0": {
+        "branch_wins_fraction": 0.030124982198079426,
+        "silent_fraction": 0.871863047281901
+      },
+      "stages.1.1": {
+        "branch_wins_fraction": 0.01911131540934245,
+        "silent_fraction": 0.793738047281901
+      },
+      "stages.2.0": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.1": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.2": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.3": {
+        "branch_wins_fraction": 0.0038630167643229165,
+        "silent_fraction": 0.9936815897623698
+      },
+      "stages.2.4": {
+        "branch_wins_fraction": 3.4332275390625e-05,
+        "silent_fraction": 0.9998639424641927
+      },
+      "stages.2.5": {
+        "branch_wins_fraction": 0.018430709838867188,
+        "silent_fraction": 0.9754676818847656
+      },
+      "stages.3.0": {
+        "branch_wins_fraction": 0.00010426839192708333,
+        "silent_fraction": 0.9998524983723959
+      },
+      "stages.3.1": {
+        "branch_wins_fraction": 0.0902252197265625,
+        "silent_fraction": 0.89599609375
+      }
+    }
+  },
+  "best_activity": {
+    "samples": 64,
+    "blocks": {
+      "stages.0.0": {
+        "branch_wins_fraction": 0.0009584426879882812,
+        "silent_fraction": 0.5625
+      },
+      "stages.0.1": {
+        "branch_wins_fraction": 0.0003598531087239583,
+        "silent_fraction": 0.4895833333333333
+      },
+      "stages.1.0": {
+        "branch_wins_fraction": 0.030124982198079426,
+        "silent_fraction": 0.871863047281901
+      },
+      "stages.1.1": {
+        "branch_wins_fraction": 0.01911131540934245,
+        "silent_fraction": 0.793738047281901
+      },
+      "stages.2.0": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.1": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.2": {
+        "branch_wins_fraction": 0.0,
+        "silent_fraction": 1.0
+      },
+      "stages.2.3": {
+        "branch_wins_fraction": 0.0038630167643229165,
+        "silent_fraction": 0.9936815897623698
+      },
+      "stages.2.4": {
+        "branch_wins_fraction": 3.4332275390625e-05,
+        "silent_fraction": 0.9998639424641927
+      },
+      "stages.2.5": {
+        "branch_wins_fraction": 0.018430709838867188,
+        "silent_fraction": 0.9754676818847656
+      },
+      "stages.3.0": {
+        "branch_wins_fraction": 0.00010426839192708333,
+        "silent_fraction": 0.9998524983723959
+      },
+      "stages.3.1": {
+        "branch_wins_fraction": 0.0902252197265625,
+        "silent_fraction": 0.89599609375
+      }
+    }
+  },
+  "last_activity": {
+    "samples": 64,
+    "blocks": {
+      "stages.0.0": {
+        "branch_wins_fraction": 0.0009584426879882812,
+        "silent_fraction": 0.5625
+      },
+      "stages.0.1": {
+        "branch_wins_fraction": 0.0003598531087239583,
+        "silent_fraction": 0.4895833333333333
+      },
+      "stages.1.0": {
+        "branch_wins_fraction": 0.030124982198079426,
+        "silent_fraction": 0.871863047281901
+      },
+      "stages.1.1": {
+        "branch_wins_fraction": 0.01911131540934245,
+        "silent_fraction": 0.793738047281901
+      },
+      "stages.2.0": {
+        "branch_wins_fraction": 0.296939214070638,
+        "silent_fraction": 0.46534983317057294
+      },
+      "stages.2.1": {
+        "branch_wins_fraction": 0.2318871815999349,
+        "silent_fraction": 0.4475199381510417
+      },
+      "stages.2.2": {
+        "branch_wins_fraction": 0.15414937337239584,
+        "silent_fraction": 0.4810345967610677
+      },
+      "stages.2.3": {
+        "branch_wins_fraction": 0.0031414031982421875,
+        "silent_fraction": 0.9934647878011068
+      },
+      "stages.2.4": {
+        "branch_wins_fraction": 0.21172205607096353,
+        "silent_fraction": 0.40991973876953125
+      },
+      "stages.2.5": {
+        "branch_wins_fraction": 0.015012105305989584,
+        "silent_fraction": 0.9756603240966797
+      },
+      "stages.3.0": {
+        "branch_wins_fraction": 2.5431315104166668e-05,
+        "silent_fraction": 0.9999554951985677
+      },
+      "stages.3.1": {
+        "branch_wins_fraction": 0.07528940836588542,
+        "silent_fraction": 0.9174601236979166
+      }
+    }
+  },
+  "recovered_blocks_at_best_step": [],
+  "continue_training": false,
+  "best_checkpoint": "results/cifar10/fully_ttfs_no_layernorm_calibration/seed_42/best_checkpoint.pth",
+  "student_layernorm_modules": 0,
+  "test_used": false,
+  "best_calibrated_validation": {
+    "accuracy": 79.7,
+    "correct": 3985,
+    "samples": 5000
+  },
+  "best_calibrated_step": 400,
+  "recovered_blocks_at_last_step": [
+    "stages.2.0",
+    "stages.2.1",
+    "stages.2.2",
+    "stages.2.4"
+  ],
+  "verification": {
+    "preserved_best_weights_exactly_match_source": true,
+    "changed_parameter_entries_in_last_candidate": [
+      "stages.2.0.D_mid",
+      "stages.2.0.D_out",
+      "stages.2.0.pw1.weight",
+      "stages.2.0.pw2.weight",
+      "stages.2.1.D_mid",
+      "stages.2.1.D_out",
+      "stages.2.1.pw1.weight",
+      "stages.2.1.pw2.weight",
+      "stages.2.2.D_mid",
+      "stages.2.2.D_out",
+      "stages.2.2.pw1.weight",
+      "stages.2.2.pw2.weight",
+      "stages.2.4.D_mid",
+      "stages.2.4.D_out",
+      "stages.2.4.pw1.weight",
+      "stages.2.4.pw2.weight"
+    ],
+    "only_selected_weights_and_delays_changed": true,
+    "classifier_unchanged": true,
+    "layernorm_count": 0
+  }
+}

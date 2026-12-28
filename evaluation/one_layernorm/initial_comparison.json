@@ -1,0 +1,37 @@
+{
+  "source_checkpoint": "results/cifar10/fully_ttfs_no_layernorm_distilled/seed_42/best_checkpoint.pth",
+  "split": "same 5000-image validation subset, seed42",
+  "tta": false,
+  "training_steps": 0,
+  "results": [
+    {
+      "condition": "baseline_without_layernorm",
+      "accuracy": 85.92,
+      "correct": 4296,
+      "samples": 5000,
+      "layernorm_count": 0
+    },
+    {
+      "condition": "one_layernorm_stages_1_0_identity_affine",
+      "accuracy": 56.56,
+      "correct": 2828,
+      "samples": 5000,
+      "layernorm_count": 1
+    },
+    {
+      "condition": "one_layernorm_stages_1_0_original_affine",
+      "accuracy": 67.88,
+      "correct": 3394,
+      "samples": 5000,
+      "layernorm_count": 1
+    },
+    {
+      "condition": "one_layernorm_stages_1_0_calibrated_affine",
+      "accuracy": 84.94,
+      "correct": 4247,
+      "samples": 5000,
+      "layernorm_count": 1,
+      "calibration_training_images": 1024
+    }
+  ]
+}
