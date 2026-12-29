@@ -1,4 +1,6 @@
-# TTFS ConvNeXt Experiments [(kidding)] I was checking for something
+# Time-to-first-spike ConvNeXt experiments
+
+[Read the CIFAR-10 ablation notes](TTFS_CIFAR10_ABLATION_SUMMARY.md) · [Inspect spike counts](evaluate_sparsity_synops.py) · [Discrete-time implementation](https://github.com/shosseinj/SNN-only-Convnext)
 
 This repository contains research experiments on adapting ConvNeXt-style architectures to time-to-first-spike (TTFS) computation. The code is used to study how convolutional operations, residual connections, normalization, temporal delays, and output scoring behave when activations are represented by spike timing rather than conventional dense feature values.
 
